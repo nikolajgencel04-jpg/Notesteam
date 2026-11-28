@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="NotesTeam — начинающая команда, разрабатывающая программы для PC и Android.">
+  <title>NotesTeam — PC &amp; Android development</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-size='38' font-family='monospace' text-anchor='middle' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-view="auto">
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img class="preloader__img" id="preloaderLogo" src="assets/img/logo.jpg" alt="">
+    <div class="preloader__logo" data-text="NT">NT</div>
+    <div class="preloader__bar"><span></span></div>
+    <div class="preloader__label">NOTESTEAM / INITIALIZING</div>
+  </div>
+
+  <!-- Global effects -->
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="fx-noise" aria-hidden="true"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <canvas id="particleCanvas" class="particles" aria-hidden="true"></canvas>
+  <div id="cursorTrail" class="cursor-trail" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="brand" data-tab="home" aria-label="На главную">
+          <img class="brand__logo" id="brandLogo" src="assets/img/logo.jpg" alt="NotesTeam">
+          <span class="brand__text"><b id="brandName">NotesTeam</b><small id="brandSub">develop · pc / android</small></span>
+        </button>
+
+        <div class="header-actions">
+          <span class="build-badge" id="buildBadge">v1.0 · BETA</span>
+          <button class="icon-btn view-switch" id="viewSwitch" title="Переключить ПК / мобильную версию" aria-label="Переключить версию сайта">
+            <svg viewBox="0 0 24 24" class="icon-pc"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <svg viewBox="0 0 24 24" class="icon-mobile"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          </button>
+          <button class="icon-btn admin-shortcut" id="adminShortcut" title="Админ-панель" aria-label="Открыть админ-панель">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.8 7.5-7 9-4.2-1.5-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </button>
+          <button class="header-login" id="headerLogin">Войти</button>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <span class="nav-indicator" id="navIndicator"></span>
+        <button class="nav-link active" data-tab="home"><span class="nav-link__num">01</span><span class="nav-link__label">Главная</span></button>
+        <button class="nav-link" data-tab="news"><span class="nav-link__num">02</span><span class="nav-link__label">Новости</span></button>
+        <button class="nav-link" data-tab="projects"><span class="nav-link__num">03</span><span class="nav-link__label">Проекты</span></button>
+        <button class="nav-link" data-tab="team"><span class="nav-link__num">04</span><span class="nav-link__label">Команда</span></button>
+        <button class="nav-link" data-tab="about"><span class="nav-link__num">05</span><span class="nav-link__label">О нас</span></button>
+        <button class="nav-link" data-tab="contacts"><span class="nav-link__num">06</span><span class="nav-link__label">Контакты</span></button>
+        <button class="nav-link" data-tab="support"><span class="nav-link__num">07</span><span class="nav-link__label">Поддержка</span></button>
+        <button class="nav-link" data-tab="settings"><span class="nav-link__num">08</span><span class="nav-link__label">Настройки</span></button>
+        <button class="nav-link" data-tab="auth"><span class="nav-link__num">09</span><span class="nav-link__label">Войти</span></button>
+      </nav>
+    </header>
+
+    <div class="notice-bar" id="noticeBar" hidden><span class="notice-bar__dot"></span><span id="noticeText"></span><button id="noticeClose">×</button></div>
+
+    <main class="main-content" id="mainContent">
+
+      <!-- HOME -->
+      <section class="tab-panel is-active" id="panel-home" data-panel="home">
+        <div class="hero">
+          <div class="hero__glow hero__glow--one"></div>
+          <div class="hero__glow hero__glow--two"></div>
+          <div class="hero__inner">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span><span id="heroEyebrow">НЕЗАВИСИМАЯ КОМАНДА РАЗРАБОТЧИКОВ</span></div>
+            <h1 class="hero__title"><span id="heroTitle">Создаём программы</span><br><span class="hero__title-muted" id="heroTitleTwo">для PC и Android</span></h1>
+            <p class="hero__text" id="heroText">NotesTeam — начинающая команда. Мы делаем аккуратный софт: без лишнего шума, с вниманием к деталям и с заботой о вашем времени.</p>
+            <div class="hero__typing"><span class="hero__typing-prefix">&gt; </span><span id="typingText"></span><span class="caret"></span></div>
+            <div class="hero__actions reveal">
+              <button class="btn btn--primary" data-tab="news">Смотреть новости <span class="btn__arrow">↗</span></button>
+              <button class="btn btn--ghost" data-tab="about">О команде <span class="btn__arrow">→</span></button>
+            </div>
+            <div class="hero__stats reveal">
+              <div class="hero-stat"><b data-count="02">02</b><span>платформы</span></div>
+              <div class="hero-stat"><b data-count="∞">∞</b><span>идей</span></div>
+              <div class="hero-stat"><b data-count="24/7">24/7</b><span>в работе</span></div>
+            </div>
+          </div>
+          <div class="hero__side" aria-hidden="true">
+            <div class="hero-ring"><span class="hero-ring__core">NT</span><span class="hero-ring__orbit orbit-1"></span><span class="hero-ring__orbit orbit-2"></span><span class="hero-ring__orbit orbit-3"></span></div>
+            <div class="hero-coords">55°45′ N &nbsp; 37°37′ E<br>BUILD 01 / NOTESTEAM</div>
+          </div>
+          <div class="scroll-hint" id="scrollHint"><span>SCROLL</span><i></i></div>
+        </div>
+
+        <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>PC SOFTWARE</span><b>✳</b><span>ANDROID APPS</span><b>✳</b><span>MINIMAL DESIGN</span><b>✳</b><span>NOTESTEAM</span><b>✳</b><span>PC SOFTWARE</span><b>✳</b><span>ANDROID APPS</span><b>✳</b><span>MINIMAL DESIGN</span><b>✳</b><span>NOTESTEAM</span><b>✳</b></div></div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span class="feature-card__idx">01 / PC</span><h3>Программы для PC</h3><p>Компактные утилиты и приложения для Windows: быстро, понятно, без лишних зависимостей.</p><span class="feature-card__arrow">↗</span></article>
+          <article class="feature-card reveal"><span class="feature-card__idx">02 / ANDROID</span><h3>Приложения для Android</h3><p>Мобильные решения с чистым интерфейсом и продуманной работой в повседневных сценариях.</p><span class="feature-card__arrow">↗</span></article>
+          <article class="feature-card reveal"><span class="feature-card__idx">03 / PROCESS</span><h3>Наш подход</h3><p>Минимум лишнего, максимум смысла. Тестируем, слушаем обратную связь и улучшаем.</p><span class="feature-card__arrow">↗</span></article>
+        </div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="tab-panel" id="panel-news" data-panel="news">
+        <div class="section-head reveal">
+          <div><span class="section-kicker">02 / ЛЕНТА</span><h2 class="section-title" id="newsTitle">Новости</h2></div>
+          <p class="section-desc">Здесь появятся обновления, релизы и заметки команды.</p>
+        </div>
+        <div class="news-layout">
+          <div class="news-list" id="newsList"></div>
+          <aside class="news-aside">
+            <div class="aside-card"><span class="aside-card__label">СТАТУС ЛЕНТЫ</span><b id="newsCount">0 записей</b><p id="newsEmptyHint">Записей пока нет. Их добавит администратор.</p></div>
+            <div class="aside-card aside-card--glyph"><span>NT</span><small>EST. 2026</small></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="tab-panel" id="panel-about" data-panel="about">
+        <div class="section-head reveal">
+          <div><span class="section-kicker">03 / КОМАНДА</span><h2 class="section-title">О нас</h2></div>
+          <p class="section-desc">Коротко и по делу.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-main reveal">
+            <h3 id="aboutHeadline">NotesTeam — начинающая команда разработчиков</h3>
+            <p id="aboutText">Мы занимаемся разработкой различных программ для PC и Android. Команда только начинает путь, но уже строит его осознанно: чистый код, понятные интерфейсы и уважение к пользователю.</p>
+            <div class="about-tags"><span>PC</span><span>ANDROID</span><span>MINIMALISM</span><span>DEVELOPMENT</span></div>
+          </div>
+          <div class="about-side reveal">
+            <div class="team-card"><div class="team-card__mono">NT</div><div><b>NotesTeam</b><small>Команда разработчиков</small></div></div>
+            <div class="about-facts"><div><b>PC</b><span>настольные программы</span></div><div><b>ANDROID</b><span>мобильные приложения</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="tab-panel" id="panel-projects" data-panel="projects">
+        <div class="section-head reveal">
+          <div><span class="section-kicker">03 / РАЗРАБОТКИ</span><h2 class="section-title" id="projectsTitle">Проекты</h2></div>
+          <p class="section-desc" id="projectsLead">Что мы делаем.</p>
+        </div>
+        <p class="page-text reveal" id="projectsText"></p>
+        <div class="project-grid" id="projectsList"></div>
+      </section>
+
+      <!-- TEAM -->
+      <section class="tab-panel" id="panel-team" data-panel="team">
+        <div class="section-head reveal">
+          <div><span class="section-kicker">04 / ЛЮДИ</span><h2 class="section-title">Команда</h2></div>
+          <p class="section-desc">Люди, которые создают NotesTeam.</p>
+        </div>
+        <div class="team-grid" id="teamList"></div>
+      </section>
+
+      <!-- CONTACTS -->
+      <section class="tab-panel" id="panel-contacts" data-panel="contacts">
+        <div class="section-head reveal">
+          <div><span class="section-kicker">06 / СВЯЗЬ</span><h2 class="section-title" id="contactsTitle">Контакты</h2></div>
+          <p class="section-desc" id="contactsLead">Связаться с командой.</p>
+        </div>
+        <p class="page-text reveal" id="contactsText"></p>
+        <div class="contact-grid reveal">
+          <a class="contact-card" id="contactEmailCard" href="#"><span>✉</span><small>ПОЧТА</small><b id="contactEmail">—</b></a>
+          <a class="contact-card" id="contactTelegramCard" href="#" hidden><span>➤</span><small>TELEGRAM</small><b id="contactTelegram">—</b></a>
+          <a class="contact-card" id="contactGithubCard" href="#" hidden><span>⌘</span><small>GITHUB</small><b id="contactGithub">—</b></a>
+          <a class="contact-card" id="contactWebsiteCard" href="#" hidden><span>↗</span><small>САЙТ</small><b id="contactWebsite">—</b></a>
+        </div>
+        <div class="page-note reveal" id="contactResponse"></div>
+      </section>
+
+      <!-- SUPPORT -->
+      <section class="tab-panel" id="panel-support" data-panel="support">
+        <div class="section-head reveal">
+          <div><span class="section-kicker">07 / ПОМОЩЬ</span><h2 class="section-title" id="supportTitle">Поддержка</h2></div>
+          <p class="section-desc" id="supportLead">Помощь и обратная связь.</p>
+        </div>
+        <p class="page-text reveal" id="supportText"></p>
+        <div class="faq-list" id="faqList"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="tab-panel" id="panel-settings" data-panel="settings">
+        <div class="section-head reveal">
+          <div><span class="section-kicker">04 / ПЕРСОНАЛИЗАЦИЯ</span><h2 class="section-title">Настройки</h2></div>
+          <p class="section-desc">25 разделов. Изменения применяются сразу и сохраняются в этом браузере.</p>
+        </div>
+        <div class="settings-layout">
+          <aside class="settings-sidebar" id="settingsNav"></aside>
+          <div class="settings-content" id="settingsContent"></div>
+        </div>
+      </section>
+
+      <!-- AUTH -->
+      <section class="tab-panel" id="panel-auth" data-panel="auth">
+        <div class="auth-stage">
+          <div class="auth-visual" aria-hidden="true">
+            <div class="auth-visual__ring"></div><div class="auth-visual__ring auth-visual__ring--2"></div>
+            <div class="auth-visual__label">SECURE<br>ACCESS</div>
+          </div>
+
+          <div class="auth-card" id="authCard">
+            <div class="auth-card__glow"></div>
+            <div class="auth-card__head"><span class="section-kicker" id="authKicker">05 / ДОСТУП</span><h2 class="section-title" id="authTitle">Войти</h2><p id="authSubtitle">Введите почту и пароль.</p></div>
+
+            <div class="auth-forms" id="loginView">
+              <form id="loginForm" autocomplete="on">
+                <label class="field"><span>Почта</span><input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email"></label>
+                <label class="field"><span>Пароль</span><span class="input-wrap"><input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password"><button type="button" class="input-eye" data-eye="loginPass" aria-label="Показать пароль">◉</button></span></label>
+                <div class="form-row"><label class="check"><input type="checkbox" id="rememberMe" checked><span>Запомнить меня</span></label><button type="button" class="link-btn" id="forgotBtn">Забыли пароль?</button></div>
+                <div class="form-error" id="loginError"></div>
+                <button class="btn btn--primary btn--wide" type="submit">Войти <span class="btn__arrow">→</span></button>
+              </form>
+              <div class="auth-switch">Нет аккаунта? <button class="link-btn" id="toRegister">Зарегистрироваться</button></div>
+              <div class="auth-hint">Демо-доступ: используйте свой аккаунт или создайте новый.</div>
+            </div>
+
+            <div class="auth-forms" id="registerView" hidden>
+              <form id="registerForm" autocomplete="on">
+                <label class="field"><span>Почта</span><input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email"></label>
+                <label class="field"><span>Имя</span><input type="text" id="regName" placeholder="Как к вам обращаться" maxlength="32" autocomplete="nickname"></label>
+                <label class="field"><span>Пароль</span><span class="input-wrap"><input type="password" id="regPass" placeholder="Надёжный пароль" required autocomplete="new-password"><button type="button" class="input-eye" data-eye="regPass" aria-label="Показать пароль">◉</button></span></label>
+                <label class="field"><span>Повторите пароль</span><input type="password" id="regPass2" placeholder="••••••••" required autocomplete="new-password"></label>
+                <div class="strength" id="strengthBox"><div class="strength__bars"><i></i><i></i><i></i><i></i><i></i></div><div class="strength__meta"><span id="strengthLabel">Введите пароль</span><span id="strengthScore">0/5</span></div><ul class="strength__rules" id="strengthRules"></ul></div>
+                <div class="form-error" id="registerError"></div>
+                <button class="btn btn--primary btn--wide" type="submit">Создать аккаунт <span class="btn__arrow">↗</span></button>
+              </form>
+              <div class="auth-switch">Уже есть аккаунт? <button class="link-btn" id="toLogin">Войти</button></div>
+            </div>
+
+            <div class="profile-view" id="profileView" hidden>
+              <div class="profile-banner" id="profileBanner"><span class="profile-banner__label">NOTESTEAM / PROFILE</span>
+                <button class="profile-banner__edit" id="bannerEditBtn" title="Загрузить баннер">✎ Баннер</button>
+              </div>
+              <div class="profile-top">
+                <div class="avatar" id="profileAvatar"><img id="profileAvatarImg" src="assets/img/logo.jpg" alt=""><span id="profileInitial">N</span><i class="avatar__ring"></i><button class="avatar__edit" id="avatarEditBtn" title="Загрузить аватарку">✎</button></div>
+                <div class="profile-info"><span class="profile-role" id="profileRole">УЧАСТНИК</span><h3 id="profileName">NotesTeam</h3><p class="profile-title" id="profileTitle">—</p><p id="profileEmail">—</p></div>
+              </div>
+              <div class="profile-status" id="profileStatus">Статус: на связи</div>
+              <p class="profile-bio" id="profileBio"></p>
+              <div class="profile-meta"><span id="profileLocation" hidden></span><span id="profileBadges" hidden></span></div>
+              <div class="profile-socials" id="profileSocials"></div>
+              <div class="profile-stats"><div><b id="statLevel">01</b><span>уровень</span></div><div><b id="statNotes">0</b><span>записей</span></div><div><b id="statDays">0</b><span>дней</span></div></div>
+              <div class="profile-actions">
+                <button class="btn btn--ghost" id="editProfileBtn">Редактировать профиль</button>
+                <button class="btn btn--ghost" id="profileAdminBtn" hidden>Админ-панель <span class="btn__arrow">↗</span></button>
+                <button class="btn btn--ghost" id="logoutBtn">Выйти</button>
+              </div>
+              <input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              <input type="file" id="bannerInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span id="footerText">© 2026 NotesTeam. PC &amp; Android development.</span>
+        <span class="footer-links"><button data-tab="home">Главная</button><button data-tab="about">О нас</button><button data-tab="settings">Настройки</button></span>
+        <span class="footer-mark" data-text="NT">NT</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ADMIN OVERLAY -->
+  <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+    <div class="admin-bg" aria-hidden="true"></div>
+    <div class="admin-panel" role="dialog" aria-modal="true" aria-label="Админ-панель">
+      <div class="admin-head">
+        <div class="admin-head__left">
+          <img class="admin-head__logo" id="adminLogo" src="assets/img/logo.jpg" alt="NotesTeam">
+          <div><span class="section-kicker">ROOT ACCESS / ONLY ADMIN</span><h2>Админ-панель <span class="admin-head__count" id="adminCount">100</span></h2><small class="admin-account" id="adminAccount">yodtumorre@gmail.com · ADMIN</small></div>
+        </div>
+        <button class="icon-btn admin-close" id="adminClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="admin-toolbar">
+        <label class="admin-search"><span>⌕</span><input id="adminSearch" placeholder="Поиск по функциям…"></label>
+        <div class="admin-cats" id="adminCats"></div>
+      </div>
+      <div class="admin-list" id="adminList"></div>
+      <div class="admin-foot"><span>NotesTeam / Control Center</span><span id="adminFootStat">0 выполнено</span></div>
+    </div>
+  </div>
+
+  <div class="modal-root" id="modalRoot" aria-hidden="true"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
