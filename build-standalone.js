@@ -1,7 +1,7 @@
 const fs = require('fs');
 let html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('assets/css/main.css', 'utf8');
-const modules = ['core', 'api', 'auth', 'settings', 'admin', 'ui', 'app'];
+const modules = ['core', 'api', 'auth', 'settings', 'admin', 'game', 'ui', 'app'];
 const js = modules.map(name => '/* === ' + name + '.js === */\n' + fs.readFileSync('assets/js/' + name + '.js', 'utf8')).join('\n\n');
 
 html = html.replace('<link rel="stylesheet" href="assets/css/main.css">', '<meta name="notesteam-backend" content="off">\n<style>\n' + css + '\n</style>');

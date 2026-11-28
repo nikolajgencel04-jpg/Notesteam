@@ -630,6 +630,163 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
 .admin-account{display:block;margin-top:8px;font:10px/1 var(--font-mono);letter-spacing:.6px;color:#888}
 @media (max-width:620px){.admin-head__logo{width:36px;height:36px}.admin-head h2{font-size:20px}}
 
+/* =========================================================
+   v1.2 — side navigation, profile menu, game system,
+   image fields and admin editors
+   ========================================================= */
+
+/* ---------- desktop side navigation ---------- */
+.side-nav{position:fixed;inset:0 auto 0 0;width:214px;z-index:60;display:none;flex-direction:column;gap:4px;padding:24px 14px;background:var(--bg);border-right:1px solid var(--line);box-shadow:6px 0 40px rgba(0,0,0,.06)}
+.side-nav__brand{display:flex;align-items:center;gap:10px;padding:0 8px 22px;font:700 13px/1 var(--font-mono);letter-spacing:1.4px}
+.side-nav__brand img{width:30px;height:30px;object-fit:cover;border-radius:8px;background:#000}
+.side-nav__label{font:9px/1 var(--font-mono);letter-spacing:2px;color:var(--muted);padding:0 10px 10px}
+.side-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border:1px solid transparent;border-radius:12px;font-size:12px;font-weight:600;color:var(--muted);transition:.25s var(--ease)}
+.side-link__num{font:9px/1 var(--font-mono);letter-spacing:1px;opacity:.65}
+.side-link:hover{color:var(--fg);border-color:var(--line);transform:translateX(3px)}
+.side-link.is-active{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.side-link.is-active .side-link__num{opacity:.6}
+.side-nav__foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);font:9px/1 var(--font-mono);letter-spacing:1.6px;color:var(--muted)}
+@media (min-width:1180px){body:not([data-view="mobile"]) .side-nav{display:flex}body:not([data-view="mobile"]) .app-shell{margin-left:214px;max-width:none;padding:0 clamp(24px,3vw,58px)}body:not([data-view="mobile"]) .main-nav{display:none}}
+body[data-view="desktop"] .side-nav{display:flex}
+body[data-view="desktop"] .app-shell{margin-left:214px;max-width:none}
+body[data-view="desktop"] .main-nav{display:none}
+
+/* ---------- profile icon menu ---------- */
+.profile-menu-wrap{position:relative}
+.profile-menu-btn{display:flex;align-items:center;gap:8px;padding:4px 9px 4px 4px;border:1px solid var(--line);border-radius:24px;font:10px/1 var(--font-mono);letter-spacing:.4px;color:var(--fg);background:var(--panel);max-width:150px;transition:.25s var(--ease)}
+.profile-menu-btn:hover{border-color:var(--fg);transform:translateY(-2px)}
+.profile-menu-btn img{width:28px;height:28px;object-fit:cover;border-radius:50%;background:#000;flex:none}
+.profile-menu-btn span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-menu-btn__caret{color:var(--muted)}
+.profile-menu{position:absolute;right:0;top:calc(100% + 10px);width:274px;z-index:90;display:none;flex-direction:column;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.28);animation:modal-in .3s var(--ease)}
+.profile-menu.is-open{display:flex}
+.profile-menu__head{display:flex;justify-content:space-between;gap:8px;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;font:9px/1 var(--font-mono);letter-spacing:1.4px}
+.profile-menu__head small{color:var(--muted);font-size:8px}
+.profile-menu button{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;text-align:left;font-size:12px;font-weight:600;color:var(--fg);transition:.2s var(--ease)}
+.profile-menu button:hover{background:var(--fg);color:var(--bg)}
+.profile-menu button b{font:9px/1 var(--font-mono);opacity:.55}
+.profile-menu button span{flex:1}
+.profile-menu button i{font-style:normal;color:var(--muted)}
+.profile-menu button:hover i{color:var(--bg)}
+body[data-view="mobile"] .profile-menu-btn span:nth-child(2){display:none}
+body[data-view="mobile"] .profile-menu-btn{padding:4px;max-width:none}
+
+/* ---------- game overlay ---------- */
+.game-overlay{position:fixed;inset:0;z-index:210;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,var(--overlay-opacity,.86));backdrop-filter:blur(var(--overlay-blur,8px));animation:fade-in .3s var(--ease)}
+.game-overlay.is-open{display:flex}
+.game-window{position:relative;width:min(1060px,100%);height:min(840px,92vh);display:flex;flex-direction:column;background:#0b0b0b;color:#f5f5f5;border:1px solid #333;border-radius:20px;overflow:hidden;animation:admin-in .45s var(--ease);box-shadow:0 40px 120px rgba(0,0,0,.7)}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;border-bottom:1px solid #2b2b2b}
+.game-head__brand{display:flex;align-items:center;gap:14px}
+.game-head__brand img{width:42px;height:42px;object-fit:cover;border-radius:10px;background:#000}
+.game-head__brand small{font:9px/1 var(--font-mono);letter-spacing:1.6px;color:#888}
+.game-head__brand h2{margin:6px 0 0;font-size:20px;letter-spacing:-.5px}
+.game-close{font-size:24px;line-height:1;color:#999}
+.game-close:hover{color:#fff}
+.game-layout{display:grid;grid-template-columns:180px 1fr;flex:1;min-height:0}
+.game-nav{display:flex;flex-direction:column;gap:4px;padding:18px 12px;border-right:1px solid #2b2b2b;overflow:auto}
+.game-nav__btn{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid transparent;border-radius:10px;text-align:left;font-size:12px;color:#999;transition:.2s var(--ease)}
+.game-nav__btn span{font:9px/1 var(--font-mono);opacity:.6}
+.game-nav__btn:hover{color:#fff;border-color:#333}
+.game-nav__btn.is-active{background:#f5f5f5;color:#000;border-color:#f5f5f5}
+.game-content{padding:24px 26px;overflow:auto;line-height:1.6}
+.game-foot{display:flex;justify-content:space-between;gap:14px;padding:12px 26px;border-top:1px solid #2b2b2b;font:9px/1 var(--font-mono);letter-spacing:1px;color:#888}
+.game-kicker{font:9px/1 var(--font-mono);letter-spacing:1.6px;color:#888}
+.game-summary{display:grid;grid-template-columns:1.4fr .8fr 1.4fr;gap:16px;padding:20px;border:1px solid #333;border-radius:16px;background:#131313;margin-bottom:24px}
+.game-summary h3{margin:8px 0 4px;font-size:20px}
+.game-summary p{margin:0;font-size:11px;color:#999}
+.game-summary__level{display:flex;flex-direction:column;justify-content:center;align-items:center;border-left:1px solid #333;border-right:1px solid #333}
+.game-summary__level span,.game-summary__xp span{font:9px/1 var(--font-mono);letter-spacing:1.4px;color:#888}
+.game-summary__level b{font:700 40px/1 var(--font-mono);margin:6px 0}
+.game-summary__level small{font-size:11px;color:#bbb}
+.game-summary__xp{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.game-summary__xp small{font-size:10px;color:#888}
+.game-progress{height:7px;border-radius:9px;background:#2b2b2b;overflow:hidden}
+.game-progress i{display:block;height:100%;background:linear-gradient(90deg,#666,#fff)}
+.game-block{margin-bottom:24px}
+.game-block__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.game-block__head h3{margin:0;font-size:16px}
+.game-block__head span{font:9px/1 var(--font-mono);letter-spacing:1px;color:#888}
+.game-rows{display:grid;gap:8px}
+.game-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #2b2b2b;border-radius:12px;background:#111;transition:.2s var(--ease)}
+.game-row:hover{border-color:#666}
+.game-row.is-current{border-color:#f5f5f5;background:#181818}
+.game-row.is-done{opacity:.65}
+.game-row__idx{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid #333;font:10px/1 var(--font-mono);color:#bbb}
+.game-row>div{flex:1;min-width:0}
+.game-row b{display:block;font-size:13px}
+.game-row small{display:block;margin-top:3px;font-size:10px;color:#888}
+.game-row__meta{font:10px/1 var(--font-mono);color:#bbb;white-space:nowrap}
+.game-row__tag{font:9px/1 var(--font-mono);letter-spacing:1px;color:#888;border:1px solid #333;border-radius:16px;padding:6px 8px;white-space:nowrap}
+.btn--sm{padding:8px 12px;font-size:10px}
+.game-help{padding:16px 18px;border-left:2px solid #f5f5f5;background:#111;border-radius:0 12px 12px 0;font-size:11px;color:#aaa}
+.game-help b{display:block;color:#fff;margin-bottom:6px}
+.game-help p{margin:0;line-height:1.8}
+.game-empty{padding:24px;text-align:center;border:1px dashed #333;border-radius:12px;color:#888;font-size:11px}
+.game-titles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game-title{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #2b2b2b;border-radius:12px;background:#111;opacity:.6}
+.game-title.is-unlocked{opacity:1;border-color:#f5f5f5}
+.game-title__icon{width:38px;height:38px;flex:none;display:grid;place-items:center;background:#f5f5f5;color:#000;border-radius:10px;font-size:16px}
+.game-title>div:nth-child(2){flex:1}
+.game-title b{display:block;font-size:13px}
+.game-title small{display:block;font-size:10px;color:#999}
+.game-title span{display:block;margin-top:4px;font:9px/1 var(--font-mono);color:#888}
+.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.player-card{padding:18px;border:1px solid #333;border-radius:14px;background:#111}
+.player-card__top,.player-card__foot{display:flex;justify-content:space-between;font:9px/1 var(--font-mono);letter-spacing:1px;color:#888}
+.player-card__person{display:flex;align-items:center;gap:12px;margin:16px 0 10px}
+.player-card__person img{width:46px;height:46px;object-fit:cover;border-radius:10px;background:#000}
+.player-card__person h3{margin:0;font-size:15px}
+.player-card__person small{font-size:10px;color:#999}
+.player-card>p{font-size:11px;color:#999;margin:0 0 14px;min-height:32px}
+.player-card__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0;border-top:1px solid #2b2b2b;border-bottom:1px solid #2b2b2b}
+.player-card__stats div{text-align:center}
+.player-card__stats b{display:block;font:700 16px/1 var(--font-mono)}
+.player-card__stats span{font-size:9px;color:#888}
+.player-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.player-card__tags span{font:9px/1 var(--font-mono);border:1px solid #333;border-radius:14px;padding:6px 8px;color:#bbb}
+.player-card__foot{padding-top:10px;border-top:1px solid #2b2b2b}
+.lb-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid #2b2b2b;border-radius:12px;background:#111}
+.lb-row.is-me{border-color:#f5f5f5}
+.lb-row__place{font:700 13px/1 var(--font-mono);color:#888;width:26px}
+.lb-row img{width:34px;height:34px;object-fit:cover;border-radius:50%;background:#000}
+.lb-row>div{flex:1}
+.lb-row b{font-size:12px}
+.lb-row small{display:block;font-size:10px;color:#888}
+.lb-row__xp{font:11px/1 var(--font-mono)}
+.clan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clan-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #333;border-radius:14px;background:#111}
+.clan-card.is-joined{border-color:#f5f5f5}
+.clan-card__emblem{width:50px;height:50px;flex:none;display:grid;place-items:center;border-radius:12px;background:#f5f5f5;color:#000;font:700 15px/1 var(--font-mono)}
+.clan-card__body{flex:1}
+.clan-card__body>span{font:9px/1 var(--font-mono);color:#888}
+.clan-card__body h3{margin:5px 0;font-size:15px}
+.clan-card__body p{margin:0 0 6px;font-size:10px;color:#999}
+.clan-card__body small{font:9px/1 var(--font-mono);color:#777}
+.game-guest{padding:28px;border:1px solid #333;border-radius:14px;background:#111;margin-bottom:20px}
+.game-guest b{font-size:16px}
+.game-guest p{font-size:11px;color:#999}
+@media (max-width:760px){.game-layout{grid-template-columns:1fr}.game-nav{flex-direction:row;border-right:0;border-bottom:1px solid #2b2b2b;overflow-x:auto}.game-nav__btn{white-space:nowrap}.game-summary{grid-template-columns:1fr}.game-summary__level{border:0;border-top:1px solid #333;border-bottom:1px solid #333;padding:12px 0}.game-titles,.player-grid,.clan-grid{grid-template-columns:1fr}.game-window{height:94vh}}
+
+/* ---------- images in modal forms and content ---------- */
+.image-field{display:grid;gap:8px;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.image-field__preview{height:110px;border-radius:8px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);font:10px/1 var(--font-mono)}
+.image-field__preview img{width:100%;height:100%;object-fit:cover}
+.image-field input[type="file"]{font:10px/1 var(--font-mono);color:var(--muted)}
+.news-card__image,.project-card__image{margin:0 0 14px;height:130px;border-radius:10px;overflow:hidden;background:var(--panel)}
+.news-card__image img,.project-card__image img{width:100%;height:100%;object-fit:cover}
+.news-detail__img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.settings-note{padding:12px 14px;margin-bottom:12px;border-left:2px solid var(--fg);background:var(--panel);font-size:11px;line-height:1.7;color:var(--muted)}
+.team-edit-list{display:grid;gap:8px;max-height:50vh;overflow:auto}
+.team-edit-row{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.team-edit-row>span{font:10px/1 var(--font-mono);color:var(--muted)}
+.team-edit-row img{width:38px;height:38px;object-fit:cover;border-radius:8px;background:#000}
+.team-edit-row div{flex:1}
+.team-edit-row b{font-size:12px}
+.team-edit-row small{display:block;font-size:10px;color:var(--muted)}
+.log-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}
+.log-row small{color:var(--muted)}
+
+
 </style>
 </head>
 <body data-view="auto">
@@ -650,6 +807,9 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
   <canvas id="particleCanvas" class="particles" aria-hidden="true"></canvas>
   <div id="cursorTrail" class="cursor-trail" aria-hidden="true"></div>
 
+  <!-- Desktop side navigation -->
+  <aside class="side-nav" id="sideNav" aria-label="Боковая навигация"></aside>
+
   <div class="app-shell" id="appShell">
     <header class="site-header">
       <div class="header-inner">
@@ -668,6 +828,22 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
             <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.8 7.5-7 9-4.2-1.5-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
           </button>
           <button class="header-login" id="headerLogin">Войти</button>
+          <div class="profile-menu-wrap">
+            <button class="profile-menu-btn" id="profileMenuBtn" aria-haspopup="true" aria-expanded="false" title="Меню профиля">
+              <img id="profileMenuAvatar" src="data:image/jpeg;base64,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" alt="">
+              <span id="profileMenuName">Профиль</span><span class="profile-menu-btn__caret">▾</span>
+            </button>
+            <div class="profile-menu" id="profileMenu" aria-hidden="true">
+              <div class="profile-menu__head"><span>ИГРОВАЯ СИСТЕМА</span><small>NOTESTEAM / PROGRESS</small></div>
+              <button data-game="levels"><b>01</b><span>Уровни</span><i>✳</i></button>
+              <button data-game="tasks"><b>02</b><span>Задания</span><i>✓</i></button>
+              <button data-game="titles"><b>03</b><span>Титулы</span><i>★</i></button>
+              <button data-game="cards"><b>04</b><span>Карточки программиста</span><i>▣</i></button>
+              <button data-game="leaderboard"><b>05</b><span>Лидерборд</span><i>↑</i></button>
+              <button data-game="clans"><b>06</b><span>Клан</span><i>♜</i></button>
+              <button data-game="admin" hidden><b>07</b><span>Админ-панель</span><i>⚙</i></button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -908,6 +1084,28 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     </div>
   </div>
 
+  <!-- Game / progress overlay -->
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <div class="game-window">
+      <div class="game-head">
+        <div class="game-head__brand"><img src="data:image/jpeg;base64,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" alt=""><div><small>NOTESTEAM / PLAYER SYSTEM</small><h2>Прогресс и команда</h2></div></div>
+        <button class="game-close" id="gameClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="game-layout">
+        <nav class="game-nav" id="gameNav">
+          <button class="game-nav__btn is-active" data-game="levels"><span>01</span>Уровни</button>
+          <button class="game-nav__btn" data-game="tasks"><span>02</span>Задания</button>
+          <button class="game-nav__btn" data-game="titles"><span>03</span>Титулы</button>
+          <button class="game-nav__btn" data-game="cards"><span>04</span>Карточки</button>
+          <button class="game-nav__btn" data-game="leaderboard"><span>05</span>Лидерборд</button>
+          <button class="game-nav__btn" data-game="clans"><span>06</span>Кланы</button>
+        </nav>
+        <div class="game-content" id="gameContent"></div>
+      </div>
+      <div class="game-foot"><span>Уровни, задания и титулы создаёт администратор</span><span id="gameFootXp">XP: 0</span></div>
+    </div>
+  </div>
+
   <div class="modal-root" id="modalRoot" aria-hidden="true"></div>
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 <script>
@@ -1018,7 +1216,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       adminSalt: ADMIN_SALT
     },
     settings: {
-      appearance: { bg:'#ffffff', fg:'#0a0a0a', muted:'#777777', line:'#e4e4e4', panel:'#ffffff', accent:'#0a0a0a', font:'sans', fontSize:16, lineHeight:1.6, letterSpacing:0, radius:14, btnRadius:10, density:1, headerH:74, navGap:8 },
+      appearance: { bg:'#ffffff', fg:'#0a0a0a', muted:'#777777', line:'#e4e4e4', panel:'#ffffff', accent:'#0a0a0a', font:'sans', fontSize:16, lineHeight:1.6, letterSpacing:0, headingWeight:650, radius:14, btnRadius:10, density:1, headerH:74, navGap:8 },
       background: { gradient:0, noise:3.5, scan:2.5, grid:3.5, vignette:35, invertFx:false },
       animations: { master:true, speed:1, intro:true, reveal:true, hover:true, cursor:true, particles:true, typing:true, marquee:true, glitch:true, scanlines:true, stagger:60, easing:'smooth' },
       cursor: { style:'dot', size:6, trail:14, magnetic:true },
@@ -1043,7 +1241,6 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       system: { version:'1.0.0', build:'2026-11-28', maintenance:false }
     },
     users: [],
-    news: [],
     team: [{
       id:'team_notesteam', name:'NotesTeam', role:'Команда разработчиков', title:'Мы — начинающая команда',
       bio:'Создаём программы для PC и Android. Чистый код, понятные интерфейсы, уважение к пользователю.',
@@ -1051,6 +1248,44 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       order:1, visible:true, createdAt:new Date().toISOString()
     }],
     categories: ['Обновления', 'Релизы', 'Заметки'],
+    news: [{
+      id:'news_levels_intro', title:'Система уровней NotesTeam — для чего она нужна',
+      text:'Мы запускаем систему уровней, заданий и титулов.\n\nЗачем она нужна? Чтобы прогресс разработки был виден: выполняя задания, вы получаете опыт (XP), открываете новые уровни и титулы. Это не соревнование ради соревнования — это понятная карта роста внутри команды.\n\nКак это работает:\n• Задания дают XP. Разовые задания выполняются один раз, ежедневные — раз в сутки.\n• Накопленный XP определяет уровень: от «Новичка» до «Архитектора».\n• Титулы открываются за уровень, выполненное задание или вступление в клан.\n• Карточка программиста собирается из вашего профиля, уровня, навыков и клана.\n• Лидерборд показывает, кто сейчас активнее, а список онлайна — кто на связи.\n\nВсё это можно открыть через иконку профиля в шапке сайта. Уровни, задания, титулы и кланы создаёт администратор в админ-панели.\n\nСистема нужна, чтобы отмечать вклад, планировать рост и делать разработку командной — даже когда команда только начинает.',
+      image:'data:image/jpeg;base64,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', category:'Обновления', pinned:true, published:true,
+      authorId:'admin_root', createdAt:new Date().toISOString(), views:0
+    }],
+    game: {
+      enabled:true,
+      levels:[
+        { level:1, name:'Новичок', xp:0, icon:'01', desc:'Только начинает путь.' },
+        { level:2, name:'Ученик', xp:60, icon:'02', desc:'Уже разбирается в основах.' },
+        { level:3, name:'Исполнитель', xp:150, icon:'03', desc:'Выполняет первые задачи.' },
+        { level:4, name:'Разработчик', xp:300, icon:'04', desc:'Пишет код и понимает процесс.' },
+        { level:5, name:'Инженер', xp:550, icon:'05', desc:'Отвечает за результат.' },
+        { level:6, name:'Наставник', xp:900, icon:'06', desc:'Помогает другим расти.' },
+        { level:7, name:'Архитектор', xp:1400, icon:'07', desc:'Проектирует системы.' },
+        { level:8, name:'Лидер', xp:2200, icon:'08', desc:'Ведёт команду вперёд.' }
+      ],
+      tasks:[
+        { id:'task_login', title:'Первый вход', desc:'Войти в аккаунт NotesTeam.', xp:20, category:'Старт', active:true, repeat:'once' },
+        { id:'task_profile', title:'Свой профиль', desc:'Заполнить профиль: имя, описание и аватарку.', xp:40, category:'Профиль', active:true, repeat:'once' },
+        { id:'task_news', title:'В курсе событий', desc:'Открыть новость команды.', xp:15, category:'Контент', active:true, repeat:'once' },
+        { id:'task_code', title:'Первый коммит', desc:'Отправить первый вклад в разработку.', xp:80, category:'Разработка', active:true, repeat:'once' },
+        { id:'task_visit', title:'На связи', desc:'Зайти на сайт в новый день.', xp:10, category:'Ежедневно', active:true, repeat:'daily' }
+      ],
+      titles:[
+        { id:'title_start', name:'Первые шаги', icon:'✳', desc:'Достиг 2 уровня.', condition:{ type:'level', value:2 } },
+        { id:'title_reader', name:'В курсе', icon:'◉', desc:'Прочитал новость команды.', condition:{ type:'task', value:'task_news' } },
+        { id:'title_dev', name:'Кодер', icon:'⌘', desc:'Выполнил задание по разработке.', condition:{ type:'manual' } },
+        { id:'title_clan', name:'Клановик', icon:'♜', desc:'Вступил в клан.', condition:{ type:'clan', value:'any' } },
+        { id:'title_lead', name:'Лидер NotesTeam', icon:'★', desc:'Достиг 6 уровня.', condition:{ type:'level', value:6 } }
+      ],
+      clans:[{
+        id:'clan_notesteam', name:'NotesTeam', tag:'NT', emblem:'NT',
+        desc:'Основная команда разработчиков PC и Android.', ownerId:'admin_root',
+        members:['admin_root'], createdAt:new Date().toISOString()
+      }]
+    },
     logs: [],
     stats: { logins:0, registrations:0, adminActions:0, newsAdded:0, newsDeleted:0, backups:0, restores:0, errors:0, launches:0 },
     meta: { createdAt: new Date().toISOString(), lastBackup:null, lastReset:null }
@@ -1058,6 +1293,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
 
   const STATE_KEY = 'notesteam.state.v1';
   const SESSION_KEY = 'notesteam.session.v1';
+  const GUEST_PREFS_KEY = 'notesteam.prefs.guest.v1';
 
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
   function merge(base, extra) {
@@ -1098,6 +1334,20 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
         const raw = localStorage.getItem(STATE_KEY);
         if (raw) this.state = merge(clone(defaults), JSON.parse(raw));
       } catch (e) { console.warn('NotesTeam: unable to load state', e); }
+
+      /* One-time migration for visitors who saved a state from an older build.
+         Fresh visitors already have both of these in `defaults`. */
+      this.state.meta = this.state.meta || {};
+      if (!this.state.meta.levelsArticleSeeded) {
+        if (!this.state.news.some(n => n.id === 'news_levels_intro')) {
+          this.state.news.unshift(clone(this.defaults.news[0]));
+        }
+        this.state.meta.levelsArticleSeeded = true;
+      }
+      const dg = this.defaults.game;
+      this.state.game = Object.assign(clone(dg), this.state.game && typeof this.state.game === 'object' && !Array.isArray(this.state.game) ? this.state.game : {});
+      ['levels','tasks','titles','clans'].forEach(k => { if (this.state.game[k] === undefined) this.state.game[k] = clone(dg[k]); });
+
       if (!this.state.users.some(u => u.email === ADMIN_EMAIL)) {
         this.state.users.unshift({
           id: 'admin_root', email: ADMIN_EMAIL, name: 'Admin', role: 'admin', status: 'active',
@@ -1108,12 +1358,16 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
             avatar:'data:image/jpeg;base64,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', banner:'', title:'ROOT / Администратор',
             bio:'Полный доступ к сайту NotesTeam.', statusText:'на связи', location:'',
             website:'', telegram:'', github:'', badges:['ADMIN','FOUNDER']
-          }
+          },
+          settings:{}, game:{ xp:0, level:1, completed:[], daily:{ date:'', ids:[] }, titles:[], clanId:'clan_notesteam',
+            card:{ specialty:'Основатель / администратор', skills:['Node.js','JavaScript','UI'], bio:'Создаёт NotesTeam.', github:'yodtumorre' } }
         });
       }
+      this.state.users.forEach(u => this.gameData(u));
       try { this.session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY) || 'null'); }
       catch (e) { this.session = null; }
       if (this.session && this.session.expiresAt < Date.now()) this.session = null;
+      this.touchPresence();
       return this.state;
     },
 
@@ -1153,8 +1407,126 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     },
     logoUrl() { return this.state.site.logo || 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFAAUADASIAAhEBAxEB/8QAHQABAQACAwEBAQAAAAAAAAAAAAECBQMECAYHCf/EAFkQAAIBAwIDAwMLDQsJCQAAAAABAgMEEQUhBjFBBxJRE2FxFCJSU3SBkrKzwtIIFRcyNUJiZHWRobHBFiMkJzZDRmNyc4IzNERlg5Si4fAlJjdFVVaT0eL/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAARH/2gAMAwEAAhEDEQA/APLiRUEi4wBGgkCgAOQXMBjIxvgpGBRzCAEGdyoAAAAAAApGVATALknIC7hAmQKNwAJzC6l6gCAvUgBAuCAGiYKGBPMGOgAmChkApMYKRvIAmMFbDyAAQAFZCgMgY2KAAY6AC4IgBcEKQAXAQAgwUgAFwAIAEBRsQYAoGQAASJyApCsgDBRkjAEKMATITAQB8w+QAABhbgRhgdAAXgCgAEMACgAAC4AiKEh1AekY3AAYAKBEC4KkBiUrRMATG4wZPzDAGOAZMAY4yXG4AEXMdStDAEx0GCgCPkQo6gCFZOQDoTJQwIAi5AjCAAEKQChoBgOhUQq3ADIwXABLcNFQADYh9jwnwB9dbRa1rt1LTNFTxGajmtdtPDjRi9nvs5PZed7AfK2dpc6hcQtrS3q3FebxClSg5Sk/BJbs+ztOx/iOfdlqlTTtCpyWc6jcqM16acO9UXvxPoHxbT0e3qWHC1lDRrOcFCpOk81668alV+ulnw2j4JHz1e8rV596pVlJvq2B332VaJR2uOO9Ocl0t7StNfnaiPsYcOrnx1QTf4hU/wDs1nlWHNgbP7GXDv8A75oZ/J9T6Q+xpw5j+XND/cKn0jV99rruYucsvcDaS7NeHOvHVD3rCp9In2NuHl/Tei17gn9I1Tm88y+U87A2i7N+Hef7uKCXuCf0iPs44dX9OKPm/gE/pGrdR5yYSqMDay7OuHs4XG1HPuCf0jF9nfD6/ppR/wBxn9I1XffvklUfiBtJcAcO/e8Z02/cE/pGD4D4eW37sabfuGf0jVub8TFzygNpLgTh9f0wh/uMvpE/cPoD/pdDHuGX0jVSm8czHvMDbPgfh9c+Lo+9Yy+kYvgXRZbQ4utk+nlLSaX6GzVObXUxc34gdy67PNTj9zrzTdWjjP8ABa+JejuVFGTfoTPm7mzuLKvKhdUKtCtB4lTqxcZR9KZuPKzi8xk0/FG0pcRSuKELTWKENTtYpxiq329JP2E+cfRy8UwPjsE6m+1jh2nb28tR0qtK6sU/XqS/faHh30ua6d5e/g0PnaAMmC4yEBj1KB0AjCBQIxtgMgFQewTHpAFIy8gKEgVAXkRg7Gn2FxquoW9haU3VuLmrGlTgn9tKTwkB9LwNwvbaj5bXNZi/rNYzUZU+93Xd1eaoprdLG8muS87Rtdf4huddu1VqyUacEoUqMFiFKC2UYrkkkcnEd7QtI2+gafPNhpsPJQkljys/v6j88pZfowuholMDn8ptgxckzibJ3gOXvbEcsHF38Bz3A5s56kbfU4lLD2DnkDkc9zFyx1MJSeTHIHJ32RyXU4nJ5I5dAORy8DDvMne/OYuWXsBk5YMXIneRg5YYGTeWRyzyMWzHvY3AybJkwcsMZAyciNmLe5HLAHasNSr6dcKrRljo4vdSXVNdUcOu6dbwpw1GwXdta0u7OlnPkZ8+76HzXvrocEnk7ml3NNVJWtxl21wvJ1F4eD9KeH7wGhyEcl3bVLK6q21VJTpycXjk8eBx9AGNwQAEAR7gGGA8MB6BjcFAAFApVsTJQDPqOz6nGjqF9qspOMtPtJzpNe2Tapx/MpyfpSPlnuj6vhl+R4Y1aotnVuKEM+ZRqN/pa/MBx1JeUqym+ryTPUw72DHvsDklPJi5ZZg20TIGbbL3jj73Q2vDnC2u8W3ystC0u51CtjMlRjlQXjKXKK87aA1zljkG8H6RP6nPtLp0VV/c7nr3Vd0O8ve758Hr3D+rcM307HWdPubC5hzp14OLa8VnmvOtgOi5jOepxuSJ38AZuWSZwYZHe2AycjDvZJKRjkDPmYykRz8CN7AVvKMckyRvG4Bt5yMnJbWlzf1lRtaFSvValLuU45eEm2/Qkm35kcHeArZG8jOUY52Arexim00/AjZE+gHPryjU9SXaTzWpd2bzzlHb9XdNWmbXUMS0W3l1hWkl76//ACalMDIbETKBGAxsgIRmROgDkEAgLgqCew3AvIuTFGQGLPqNBm1wpfL8bp/EkfMSPpdC34VvnnZXdP4kgODK3CZgXONwMpNdDBt9A3kjl4Ac1pQq3t3QtaEJVKtepGnCEecpSeEvzs9/8AcD6X2fcNW2jaZRjFxipXFburv16uPXTk+rf6FhdDwrwBUxx9w1jn9dbT5aJ/Q2X5gCPn+NeBdC4+0appWuWcK8Gm6VVLFShPG0oS6P9D6po3+fAmQPA3ab2bav2Za/PTtQg6trUblaXkY4hcw8V4SWVmPTzppv5DvH9B+OuB9H7QuH62i6zR79Oa71KtFLylvUxtOD6NfpWUzw12h9n+s9m/ENXR9Wp5jvK3uYr1lzT6Sj+1dGB842id7Jh3vAd7AGbZEzHOTHOQMmzFyyiNkfMDLvYR2NO0+71a+t7Cwt6lzd3E1TpUaazKcnskkcNtbV724pW1tRnWr1pqnTpU4uUpybwkkubbPYnYd2LUOzrT4axrFOFXiS5p78pRsYP7yL9m19s/eW2Ww0ujdk9n2TdlXEGo3cYV+JbvTqlKvWjureM13fJQfhv66XXHhg8mxnlHvLtbWezrXF995D5yPBFN5igOfOxOmCJvkRsCt7kb3JkmQO1ev/ALBh7p+azURNreSzoMPdPzWamPiByIZIigCdAUCN4JzWCjkATCAzuBSgICjcACSPpNDljhW+X43T+JI+bkfQaK/+7N57qp/FkBw5yMmPeLkC95IxexG+pi3sBveAJZ7QuF1/re0+Wif0Qm+h/O3s+f8AGDwx+VrT5aJ/Q+o9wGSNmLkTPnKMmz5ftE4A0ftK4eqaNq0O7JZnbXMV6+2qY2kvFeK6r3j6Rz85O9gD+fPHXA+sdnnEFbRdZouNWHrqdWKfk68Ok4Pqn+h5T3Pne8e+e03s30ftO4flpmpJUbqlmdnexjmdvPH6YvbMevpSZ4d4v4S1fgfXrjRNatnQuqD2aeYVIvlOL6xf/LmmiDU5whnG5hkqYDOSN77EZjKWM42aA9XfU1dlFro2i2/G+q2/f1O9i5WMKkf83ovbymPZS6PpHGObP3GVTffr1Otp1vT0/SrGzorFO3taVGC8FGCS/UJ1cFHzXas+92e63H+o5++jwPTeIpHvLtOqd/gLWo/i7/WjwZTewqOeMuofMiewyRRkexOocgOzd/cKHj6p+azVRNndvOiQ81x81mriwM0zIwMkBSeYoAnIEyw+QFQ5BMPcC5wUxW/My5AXAGQwMWfQaO8cNXa8bqHxZHzzPoNI/k1dvr6qh8VgcGQ2Yp7E72AMs42MWxkxbA3nZ88doXDH5WtPlon9D6r3Z/PDs937QuF/ytafLQP6F1JevfpAZMXIxcsczzLwn9UFrXCPaXrHCnHt5O6slf1LendSgoytvXtRlhLeDWNvDDXg6PTLngjqHXjcQq04Vac4VKdSKnCcHmMotZTTXNGMquwHLOpg+I7U+zLS+1HQvUV04W2p26crG9a3pS9jLxg+q6c0fVyrHBUuOoHgPiTh3U+EtZudG1i1na3ttLuzhJc/Bp9U1umuaNbnY9o9rHZnp3ajo3cbpWuu2sf4FetfbLn5Go/YN8n963nxT8b6tpN/oOpXOmapa1LS9tpunVo1FiUJL/rn1IOq2cdR+tl6DJyOOq/Wv0Af0aq1O7GCfSEf1I6Vav5zC/uVCfdTziMf1I1da97u+SjXdolVS4I1iOf9HZ4Wps9rcb3PleEtXi3zt5YPFEBUcyZcmKexSKN7kyGTIHZu/uHB/jHL/CzVxNpd/cSD/GPmmriwM0VGKMkBQCAAwRgUIIdQKUmSgUcwOTAxkb7Sv5MXfuqHxWaCRvtM/k1c+6ofEYHWTI5ETHnAZ3EmTJHuBvuztfxh8L7/APm9p8tA/oPWl3akvSz+e/Z2/wCMThf8r2fy0D+gVxP99nv1ZYK5nj76rjhR6ZxxZ8RUYpUNWt1GbXPy1JKL/wCB0/0nrnymT8p+qU4WjxL2ZXlelRdS60qpG9p91b91bVPe7jcn/ZQH5b9T128vSZUuEuKbpuxk+7Z3dRtu3k39rJ+wf6OfLJ6dq1e62mfzdalCSlFtNPZroek+wPtxjdUaHCHE93GEqa7ljeVGkl4U5Pw8H09H2sHoeVfPU61a4UepwXFWVGUoyTUls0+h0at2urNI56tzvzPge1Xs2s+1HTlVt/J23ElpDu21eTxG7iv5mo/H2MvHbkfUV7pLqa64vGnmLGDxxfWV1pd5WsryhUt7mhN06tKpFxlCS2aafJnVqbRbPTXaZ2fW3aZau90+NOjxTbQxHklqMF95J+2pcm+fJ9DzRdW9a0q1aNzTnSq0m4ThOOJRa2aafJmVe8dWunCu03v3Y/FRpqt55zLXrru308v72G3+FHz9xeZfM0jl4lrKrw3qq54tZs8c034nrPVbp1dC1WC3zZ1DyZElI5EM+BEi8iKN7B8iJjIHYuXnRI+6Pms1keZs7rH1jh4+qPms1sQM1zL0IXIDOSkSHICch0KSQFRUQAUvMhQKiF6E6ASRutMeOHLlLl6qi/8AhZo3ubvT2lw7cJc/VMfisDrEIpblbz1ANmLKYt4YG/7OXntG4W/K9n8tA9+XUsV6n9pngPs4a+yNwt4fXez+Wie9r6pi4qr8JlgxlVOtfUaN/Z3FlcR71G5pypVF4xksNfmZXUOOVXAH8/8AinQa3DXEOpaLcSU6tlcToOaWFPuywpJeDW/vmoTlSnGpTk4zi8xaeGmftH1TvDr03jqjrEKeKWq20ZykuTq0/WSXwVB++fjco5yQelew/tkXFFtQ4U1+ulq1KPcsrmb2uIrlTm/ZexfXl4H6Vd3LpScZJqSeGnzR4cjUnb1I1aUnGcXlNdD0z2W9p0e0TT1pmp1Yx4ltoYhKTx6vppfKJfCXn52Ufc17zbdmtrXXPc4bi4cW+9t5jV3F43lZKjs1b1wmpwm4tPKae6Z832h8D2/aTaz1PTIQp8U29PvVaW0Y6nBLmv61L4XpO7VuVjZnT9XVbetGrSqShUg1KMovDi1yaYo/TeKqdWFx6paapzp0pR9DhFnyVe7bZ9VwvxFZcZ2MtJvZwpamotwWMRrNbuUfB9XHrzXVHyWuWFfS7udCrBxlF4YCdbymmanBb5s6r/QeW47Hpm0n3rXUV42db4p5lhuSkckeZWyRJkismTbqG9iZA7NysaNHHt/zWa2Jsbh50aP9/wDNZr0BnzKYpmQFyGRsJ5ANYAyHuBFyKABeZSdCoAGABjLkbnTv5O3C/GY/FZpmbew24frrP+kx+KwOsRsgAuTGXMZDA+g7OMfZG4Wz/wCr2fy0D3XqNdRu639t/rPCfZu/4xuFvyvZ/LRPbeq3KjqFws8qkl+ksHK6/nMXWztk1/qjznV1PWrHRNNuNU1K5ha2VtHv1as+SXgvFt7JdWVH459VhcWzs+GqGf4SqlxNf2Gqa/Wjzw0fTdpvH1x2icV19VlGVK0glQtKMudOkntnzttt+dnzS5GVcco5LaXlzpt3SvLOtOhcUZKdOpCWHFrqmZNbnHOAHpHg7jqj2oaVJ4hR4ktIZureOyvYpb1YL2ezcl15rqYVrnDwed9K1W90DUqGpadcTt7q3mqlOpB4cWmfv+jcQWXaPolXV7CEKOsWsO9qVjBJZXWvTXsX98l9rzWz2sqJOtz3ydOrVOGpWcebOCdbJR2Y3VS3qwq0Zyp1YNSjOLw4tcmmfpmicRWnaJYx0vUp07fXqccULiW0bv8ABfhP9Z+TyqJ9TCNaVOSlCcoyTymnhp+IH3PqGvZXGo21eEqc4WteMlJYf2kjzFBnq634jlxbw/WuLqkpanYW86dxX2Tr0pQcYTl4yUmovx70fPjyguZKrkRcEjuOpAIVkfMDsXH3Hj/f/NZr4mxufuND+/8Ams18QMkUiZQKAAAe5ABQgADKtwFtkCkKHsBi+RtbJ40CsvxlfFNU+RtLPfQa3ulfFA6uS5wYorYDkGyZJ0A+i7OXjtF4Wf8Are0+Wiex9ZuO7qV15qsv1njjs2/8RuFl/re0+WietNbuYvWL+UqkKUadWpKc6klGMIpvLbeySW+WWIzr6hb2drWvLuvC3tqEHUq1ZvEYRXNs8tdrnatc9oOoqzs3Ut9DtZPyFFvDrS9tmvF9F0Xvna7YO1iXGVy9H0aU6Wh0JbvlK7mn9vL8H2Mffe+y/NacdxaM6cDmjyMUsGZFMZMZJGW+DHAHFKJ3eHuINR4U1m21bS7idC5t5qUZLr4prqnywdZrY4pxQH75C80/jbRZcSaHTjSnDH1x0+H+iTf38F7U38FvHJpvTTk0fmHCnFWpcGa1R1TTandnF4qU5LMK0HzhJPZprKwz9fu4WHEOjx4o4eWLGbULq072Z2FV/evq4Pfuy95786jWd/zkUtzi7zOSnByeOpR9p2dUJ313qVopd2FfTbqEn/spNP0qSi150jzdF7nprhepDhbgvijiq7apK10+rb2/e279erFwgl4vc8yQedyVXKmUxRSBlEbK/AxA7Fd50iK/rvms6MXsd6v9yY/337GdFAZorRijJAOo5FAE5BvADQApEUCoELzApH4AAYs2lo39YayS29UL4pqmbWzedCrrPK4TfwQOohkiAFyOhiUD6Ds3aXaNws21FLV7Rtvp+/RPte3XtXp6/qd7oHD1xnTfLyd1d03/AJ5LvZ7q/q1/xNZ5YPyafPbbBw9zqBIQ6nNFJGMUZ93AFSMntyMS5ApA2wBJMxcTLGwwBwyibng7jDUOC9WV9ZONSE4unXt6i71OtTfOMo9U/wDrfDNU0ccoAfumkX/A/GEVcW2u2/DtdxTnaX8804y8IT+2a82Hj2TNs6PAHDUJV9a40sLxQXejQ02M6lSp5l3lFL855xccE7rYH6L2rdrVTjyNro2mWa03h7T5udvbJ5lVnjDq1HtmWOW2yZ8BBbHHGODlXIC8i5wOgYDJMgjA7Vf7kL++X6mdCJ3qv3JXnrL4rOjEDNMuSIoFGSIoEyOhckbAoAyvABgqIUAwwQDGRsNMzUsr2ill4jV/NlfOOgzn024jb3sJVJYpyzCf9l7f8/eAie5TkuaMrevOElhpnGgAbITO4B7mODLmTABIoIgKUgyBSEyGAKRMjArMWtykbAxlFMxx5jMAYpbmXQACrIIX0ATIIZ0qbq1IwXNsDO7k4WlvTXVyn+xftOskct9UjUuZKDzCHrI+hHEkBki+giKABSZwAD5DzhgUgAF5DIHUCshScgMWYtGZi8AbGNVahax616EcP8KPR/sOr9qcFKrOhUjUpy7sovZo77dK/i50F3KqXrqX7V5gOuQj70dmsBAZEGSNgXJAgBcjZmJQAyTIyBQ+ZGxkCshM4GQKyYDImBR1JncZAN7gBZeyAPmdjPqSh3/52osQXgurIowtYqpW3lzjT6vzvzHUqVJ16jqTeW/0AYpGaIjJAUBFyAIXqGAW4aC5DLAIpEABckKBfOR7hEzuA6mLKAMGiJuEk4tprdNGTI0B2o36q4V1T8p+HHaX/My7ttUSdO4ivwZrDX7DotDAHf8AU+VtWov/ABonqZ+2Uvho6DG4Hf8AU0vbKL/2iJ6mfttH/wCRHR3G4HedvJ/ztH4aCtn7ZS+GjogDvO3a/naL/wAaJ6na/naPw0dLA3A73qZ+20fhoO1ef8rR+GjpEwwO76ml1q0cf3iDt2l/laXw0dLDG4Hcdu/bKXw0PUz9spfDR08ADuO3a/nKfwkPU7xl1aXw0dPAwwO53KEFmdeL80FlmMruNPa3h3fw5bs6uNypAG5TblJtt7tsqQSMsAQyQwFyAvQpFsAKAQCoPYDoAQAYDA6jIyBQQcgHInMq3eQBi0MFaJgCNEwZYJgDHAwZYGAMC4MsADHBMGeBgDHAwZYDQGOBgywEBjgGWA0BjgYMsEAmBjCMsbDAGKRcGSAESLjccgA5BcygAXGxC9AICkABsBgZECeQAWxSAACgCegYHUoEROpeowBMEwZEAmBgoAgxkqGAJgqWwwAGA0UcwJgDmOfIBgY2KlkAY4GClAmAAAwC4J1AFSDGADCIUAyFAAheQYEGSkwARcAekAGgMgPMUi5lAi5gDIABPA6AAAAYwEAAJ1KA5MIekIAGOYYBDGCFAYDDYAhRzHMBgAY2AE58i4IBQRsvMAAAIVch0AAjKQCkKTAH/9k='; },
 
-    setting(path) { return getPath(this.state.settings, path); },
-    setSetting(path, value) { setPath(this.state.settings, path, value); this.save(); this.emit('settings', { path, value }); },
+    /* Personal settings are isolated per account (or per browser for guests).
+       They never change the shared site state, so one user cannot break the site
+       for everybody else. */
+    personalSettings() {
+      const user = this.currentUser();
+      if (user) {
+        if (!user.settings || typeof user.settings !== 'object' || Array.isArray(user.settings)) user.settings = {};
+        return user.settings;
+      }
+      if (!this._guestPrefs) {
+        try { this._guestPrefs = JSON.parse(localStorage.getItem(GUEST_PREFS_KEY) || '{}'); }
+        catch (e) { this._guestPrefs = {}; }
+        if (!this._guestPrefs || typeof this._guestPrefs !== 'object') this._guestPrefs = {};
+      }
+      return this._guestPrefs;
+    },
+    settings() { return this.merge(this.clone(this.state.settings), this.personalSettings()); },
+    setting(path) {
+      const personal = getPath(this.personalSettings(), path);
+      return personal !== undefined ? personal : getPath(this.state.settings, path);
+    },
+    setSetting(path, value) {
+      setPath(this.personalSettings(), path, value);
+      if (this.currentUser()) {
+        this.save();
+        if (window.API && API.enabled) API.savePreferences();
+      } else {
+        try { localStorage.setItem(GUEST_PREFS_KEY, JSON.stringify(this._guestPrefs)); } catch (e) {}
+      }
+      this.emit('settings', { path, value, personal:true });
+    },
+    setGlobalSetting(path, value) { setPath(this.state.settings, path, value); this.save(); this.emit('settings', { path, value }); },
+
+    /* ---------- levels, tasks, titles, clans ---------- */
+    levelForXp(xp) {
+      const levels = (this.state.game && this.state.game.levels) || this.defaults.game.levels;
+      let current = levels[0] || { level:1, name:'Новичок', xp:0 };
+      levels.forEach(l => { if (xp >= (Number(l.xp) || 0)) current = l; });
+      return current;
+    },
+    levelInfo(level) {
+      const levels = (this.state.game && this.state.game.levels) || this.defaults.game.levels;
+      return levels.find(l => Number(l.level) === Number(level)) || levels[0] || { level:1, name:'Новичок', xp:0 };
+    },
+    gameData(user) {
+      if (!user) return null;
+      const g = user.game = (user.game && typeof user.game === 'object') ? user.game : {};
+      g.xp = Number(g.xp) || 0;
+      g.completed = Array.isArray(g.completed) ? g.completed : [];
+      g.daily = (g.daily && typeof g.daily === 'object') ? g.daily : { date:'', ids:[] };
+      g.daily.ids = Array.isArray(g.daily.ids) ? g.daily.ids : [];
+      g.titles = Array.isArray(g.titles) ? g.titles : [];
+      g.clanId = g.clanId || '';
+      g.card = Object.assign({ specialty:'Разработчик', skills:[], bio:'', github:'' }, g.card || {});
+      if (!Array.isArray(g.card.skills)) g.card.skills = [];
+      g.level = this.levelForXp(g.xp).level;
+      return g;
+    },
+    checkTitles(user) {
+      if (!user) return [];
+      const g = this.gameData(user), granted = [];
+      (((this.state.game || {}).titles) || []).forEach(t => {
+        if (g.titles.includes(t.id)) return;
+        const c = t.condition || {};
+        let ok = false;
+        if (c.type === 'level') ok = g.level >= Number(c.value || 0);
+        else if (c.type === 'task') ok = g.completed.includes(c.value);
+        else if (c.type === 'clan') ok = !!g.clanId && (c.value === 'any' || c.value === g.clanId);
+        if (ok) { g.titles.push(t.id); granted.push(t); }
+      });
+      return granted;
+    },
+    awardXp(userId, amount, reason) {
+      const user = this.state.users.find(u => u.id === userId);
+      if (!user) return null;
+      const g = this.gameData(user);
+      const before = g.level;
+      g.xp = Math.max(0, g.xp + Number(amount || 0));
+      g.level = this.levelForXp(g.xp).level;
+      const granted = this.checkTitles(user);
+      this.log('XP_AWARD', (user.name || user.email) + ' +' + amount + ' (' + String(reason || 'task').slice(0, 60) + ')');
+      this.save();
+      if (window.API && API.enabled) API.schedulePush();
+      this.emit('game', { userId, xp:g.xp, level:g.level, titles:granted });
+      if (g.level > before && window.UI) UI.toast('Новый уровень: ' + this.levelInfo(g.level).name + '!');
+      granted.forEach(t => { if (window.UI) UI.toast('Получен титул: ' + t.name + ' ✳'); });
+      return g;
+    },
+    completeTask(userId, taskId) {
+      const task = ((this.state.game || {}).tasks || []).find(t => t.id === taskId && t.active !== false);
+      const user = this.state.users.find(u => u.id === userId);
+      if (!task || !user) return false;
+      const g = this.gameData(user), today = new Date().toISOString().slice(0, 10);
+      if (task.repeat === 'daily') {
+        if (g.daily.date !== today) { g.daily.date = today; g.daily.ids = []; }
+        if (g.daily.ids.includes(taskId)) return false;
+        g.daily.ids.push(taskId);
+      } else {
+        if (g.completed.includes(taskId)) return false;
+        g.completed.push(taskId);
+      }
+      this.awardXp(userId, task.xp, task.title);
+      return true;
+    },
+    touchPresence() {
+      const user = this.currentUser();
+      if (!user) return;
+      user.lastSeen = Date.now();
+      if (!this._presenceTimer) {
+        this._presenceTimer = setInterval(() => {
+          const u = this.currentUser();
+          if (u) { u.lastSeen = Date.now(); this.save(); }
+        }, 30000);
+      }
+    },
+    onlineUsers() {
+      const now = Date.now();
+      return this.state.users.filter(u => u.status === 'active' && u.lastSeen && now - u.lastSeen < 10 * 60000)
+        .sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+    },
 
     /* custom modal helpers (defined more fully in ui.js) */
     confirm(title, text, onYes, danger) { if (window.UI) UI.confirm(title, text, onYes, danger); },
@@ -1178,7 +1550,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
 
   const A = window.App;
   const TOKEN_KEY = 'notesteam.backend.token';
-  let pushTimer = null;
+  let pushTimer = null, prefsTimer = null;
 
   const API = {
     enabled: false,
@@ -1237,7 +1609,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     async pull() {
       if (!this.enabled) return false;
       const data = await this.request('/api/state', 'GET');
-      ['site','settings','news','team','categories','logs','stats'].forEach(key => {
+      ['site','settings','game','news','team','categories','logs','stats'].forEach(key => {
         if (data.state[key] !== undefined) A.state[key] = data.state[key];
       });
       A.state.meta = Object.assign({}, A.state.meta, data.state.meta || {});
@@ -1279,7 +1651,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
         A.saveSession(A.setting('privacy.remember') && !!(document.getElementById('rememberMe') || {}).checked);
       }
       if (data.state) {
-        ['site','settings','news','team','categories','logs','stats'].forEach(key => {
+        ['site','settings','game','news','team','categories','logs','stats'].forEach(key => {
           if (data.state[key] !== undefined) A.state[key] = data.state[key];
         });
       }
@@ -1326,9 +1698,27 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       return this.request('/api/upload', 'POST', { data:dataUrl });
     },
 
+    /* Personal preferences are stored on the server for THIS account only. */
+    async savePreferences() {
+      if (!this.enabled || !this.token) return false;
+      clearTimeout(prefsTimer);
+      prefsTimer = setTimeout(async () => {
+        const user = A.currentUser();
+        if (!user) return;
+        try { await this.request('/api/preferences', 'PUT', { settings:user.settings || {} }); }
+        catch (e) { console.warn('[NotesTeam] preferences sync failed:', e.message); }
+      }, 400);
+      return true;
+    },
+
+    async online() {
+      if (!this.enabled || !this.admin) return { users:[] };
+      return this.request('/api/online', 'GET');
+    },
+
     payload() {
       return {
-        site:A.state.site, settings:A.state.settings, news:A.state.news,
+        site:A.state.site, settings:A.state.settings, game:A.state.game, news:A.state.news,
         team:A.state.team || [], categories:A.state.categories,
         logs:A.state.logs, stats:A.state.stats,
         users:A.state.users.map(u => {
@@ -1428,6 +1818,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       document.body.classList.toggle('is-admin', !!A.isAdmin());
       $('headerLogin').textContent = user ? (user.name || 'Профиль') : 'Войти';
       if (user) this.renderProfile(user);
+      if (window.UI && UI.renderProfileIcon) UI.renderProfileIcon();
       this.show(user && (this.view === 'profile' || document.getElementById('panel-auth').classList.contains('is-active')) ? 'profile' : this.view);
       if (window.API && API.enabled) API.applyBadge();
     },
@@ -1806,7 +2197,9 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
 
 /* === settings.js === */
 /* =========================================================
-   settings.js — 25 side tabs, live theme & behaviour controls
+   settings.js — safe personal customization only.
+   Every control changes the CURRENT account (or this browser
+   for guests). Nothing here can damage the shared site.
    ========================================================= */
 (function () {
   'use strict';
@@ -1816,222 +2209,86 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
   const sep = (label) => ({ type:'separator', label });
 
   const tabs = [
-    { id:'appearance', icon:'01', title:'Внешний вид', desc:'Параметры интерфейса и общие размеры.', controls:[
-      c('Фон страницы','appearance.bg','color'), c('Основной текст','appearance.fg','color'), c('Дополнительный текст','appearance.muted','color'),
-      c('Линии','appearance.line','color'), c('Панели','appearance.panel','color'), c('Акцент','appearance.accent','color'),
-      c('Шрифт','appearance.font','select',{options:[['sans','Санс-сериф'],['mono','Моноширинный'],['serif','СерИФ']]}),
-      c('Размер шрифта','appearance.fontSize','range',{min:12,max:22,step:1,unit:'px'}),
-      c('Межстрочный интервал','appearance.lineHeight','range',{min:1.2,max:2,step:.05}),
-      c('Межбуквенный интервал','appearance.letterSpacing','range',{min:-1,max:3,step:.1,unit:'px'}),
-      c('Радиус блоков','appearance.radius','range',{min:0,max:28,step:1,unit:'px'}),
-      c('Плотность интерфейса','appearance.density','select',{options:[['1','Обычная'],['0.88','Компактная'],['1.14','Просторная']]}),
-      c('Высота шапки','appearance.headerH','range',{min:56,max:110,step:2,unit:'px'}),
-      c('Зазор навигации','appearance.navGap','range',{min:0,max:24,step:2,unit:'px'})
+    { id:'custom', icon:'01', title:'Кастомизация', desc:'Ваш вид сайта. меняется только в этом аккаунте.', controls:[
+      c('Фон страницы','appearance.bg','color'), c('Основной текст','appearance.fg','color'),
+      c('Дополнительный текст','appearance.muted','color'), c('Линии','appearance.line','color'),
+      c('Панели','appearance.panel','color'), c('Акцент','appearance.accent','color'),
+      sep('Типография'),
+      c('Шрифт','appearance.font','select',{options:[['sans','Санс-сериф'],['mono','Моноширинный'],['serif','Сериф']]}),
+      c('Размер шрифта','appearance.fontSize','range',{min:12,max:20,step:1,unit:'px'}),
+      c('Межстрочный интервал','appearance.lineHeight','range',{min:1.3,max:1.9,step:.05}),
+      c('Межбуквенный интервал','appearance.letterSpacing','range',{min:-.5,max:2,step:.1,unit:'px'}),
+      c('Вес заголовков','appearance.headingWeight','range',{min:500,max:800,step:50}),
+      sep('Блоки и шапка'),
+      c('Радиус карточек','cards.radius','range',{min:4,max:24,step:1,unit:'px'}),
+      c('Радиус кнопок','buttons.radius','range',{min:4,max:20,step:1,unit:'px'}),
+      c('Плотность','appearance.density','select',{options:[['1','Обычная'],['0.88','Компактная'],['1.14','Просторная']]}),
+      c('Высота шапки','appearance.headerH','range',{min:60,max:96,step:2,unit:'px'}),
+      c('Размер логотипа','header.logoSize','range',{min:26,max:48,step:2,unit:'px'}),
+      { type:'action', label:'Сбросить кастомизацию', desc:'Вернуть стандартный вид только для этого аккаунта.', action:'resetCustom' }
     ]},
-    { id:'colors', icon:'02', title:'Цвета', desc:'Монохромная палитра: только оттенки серого.', controls:[
-      c('Фон','appearance.bg','color'), c('Текст','appearance.fg','color'), c('Акцент','appearance.accent','color'),
-      c('Линии','appearance.line','color'), c('Мutto','appearance.muted','color'), c('Панели','appearance.panel','color'),
-      c('Инверсия эффектов','background.invertFx','toggle',{desc:'Инвертирует шум и сканлайны'}),
-      { type:'action', label:'Сбросить палитру', desc:'Вернуть чёрно-белую палитру по умолчанию.', action:'resetPalette' }
-    ]},
-    { id:'typography', icon:'03', title:'Типографика', desc:'Шрифты, кегль и оформление заголовков.', controls:[
-      c('Шрифт','appearance.font','select',{options:[['sans','Санс-сериф'],['mono','Моноширинный'],['serif','СерИФ']]}),
-      c('Размер шрифта','appearance.fontSize','range',{min:12,max:22,step:1,unit:'px'}),
-      c('Высота строки','appearance.lineHeight','range',{min:1.2,max:2,step:.05}),
-      c('Трекинг','appearance.letterSpacing','range',{min:-1,max:3,step:.1,unit:'px'}),
-      c('Вес заголовков','appearance.headingWeight','range',{min:400,max:800,step:50}),
-      c('Заглавные заголовки','appearance.upperHeadings','toggle')
-    ]},
-    { id:'background', icon:'04', title:'Фон', desc:'Сетка, шум, сканлайны и виньетка.', controls:[
-      c('Градиент фона','background.gradient','range',{min:0,max:100,step:5,unit:'%'}),
-      c('Зерно / шум','background.noise','range',{min:0,max:10,step:.5,unit:'%'}),
-      c('Сканлайны','background.scan','range',{min:0,max:10,step:.5,unit:'%'}),
-      c('Сетка','background.grid','range',{min:0,max:10,step:.5,unit:'%'}),
-      c('Виньетка','background.vignette','range',{min:0,max:100,step:5,unit:'%'}),
-      c('Инверсия эффектов','background.invertFx','toggle')
-    ]},
-    { id:'animations', icon:'05', title:'Анимации', desc:'Главный переключатель и отдельные эффекты.', controls:[
-      c('Анимации включены','animations.master','toggle',{desc:'Полностью отключает движение на сайте'}),
-      c('Скорость','animations.speed','range',{min:.25,max:3,step:.25,unit:'x'}),
+    { id:'animations', icon:'02', title:'Анимации', desc:'Персональные эффекты и скорость интерфейса.', controls:[
+      c('Анимации включены','animations.master','toggle'),
+      c('Скорость','animations.speed','range',{min:.5,max:2,step:.25,unit:'x'}),
       c('Вступительная заставка','animations.intro','toggle'),
       c('Появление при прокрутке','animations.reveal','toggle'),
       c('Hover-эффекты','animations.hover','toggle'),
       c('След курсора','animations.cursor','toggle'),
-      c('Частицы на фоне','animations.particles','toggle'),
+      c('Частицы','animations.particles','toggle'),
       c('Печатающий текст','animations.typing','toggle'),
       c('Бегущая строка','animations.marquee','toggle'),
-      c('Глитч','animations.glitch','toggle'),
       c('Сканлайны','animations.scanlines','toggle'),
-      c('Задержка между элементами','animations.stagger','range',{min:0,max:200,step:10,unit:'мс'}),
-      c('Кривая плавности','animations.easing','select',{options:[['smooth','Плавная'],['snap','Резкая'],['linear','Линейная']]})
+      c('Задержка между элементами','animations.stagger','range',{min:0,max:140,step:10,unit:'мс'})
     ]},
-    { id:'cursor', icon:'06', title:'Курсор', desc:'Настройка следа и интерактивных эффектов.', controls:[
-      c('Режим','cursor.style','select',{options:[['dot','Точка'],['ring','Кольцо'],['cross','Перекрестие']]}),
-      c('Размер точки','cursor.size','range',{min:3,max:18,step:1,unit:'px'}),
-      c('Длина следа','cursor.trail','range',{min:0,max:40,step:2}),
-      c('Магнитные кнопки','cursor.magnetic','toggle')
+    { id:'background', icon:'03', title:'Фон', desc:'Монохромные атмосферные слои.', controls:[
+      c('Градиент','background.gradient','range',{min:0,max:60,step:5,unit:'%'}),
+      c('Зерно / шум','background.noise','range',{min:0,max:8,step:.5,unit:'%'}),
+      c('Сканлайны','background.scan','range',{min:0,max:8,step:.5,unit:'%'}),
+      c('Сетка','background.grid','range',{min:0,max:8,step:.5,unit:'%'}),
+      c('Виньетка','background.vignette','range',{min:0,max:80,step:5,unit:'%'}),
+      c('Инверсия эффектов','background.invertFx','toggle',{desc:'Только визуальный эффект этого аккаунта'})
     ]},
-    { id:'effects', icon:'07', title:'Эффекты', desc:'Глитч, зерно и атмосферные слои.', controls:[
-      c('Интенсивность глитча','effects.glitch','range',{min:0,max:3,step:.25,unit:'x'}),
-      c('Зерно','effects.noise','range',{min:0,max:10,step:.5,unit:'%'}),
-      c('Скорость сканлайнов','effects.scanSpeed','range',{min:4,max:30,step:2,unit:'с'}),
-      c('Виньетка','effects.vignette','range',{min:0,max:100,step:5,unit:'%'}),
-      c('Зернистость','effects.grain','toggle'),
-      c('Инверсия','effects.invert','toggle')
-    ]},
-    { id:'header', icon:'08', title:'Шапка', desc:'Закрепление, прозрачность и логотип.', controls:[
-      c('Закреплённая шапка','header.sticky','toggle'),
-      c('Прозрачная шапка','header.transparent','toggle'),
-      c('Показывать версию','header.badge','toggle'),
-      c('Размер логотипа','header.logoSize','range',{min:24,max:56,step:2,unit:'px'}),
-      c('Высота','appearance.headerH','range',{min:56,max:110,step:2,unit:'px'})
-    ]},
-    { id:'nav', icon:'09', title:'Навигация', desc:'Стиль вкладок и индикатора.', controls:[
-      c('Стиль','nav.style','select',{options:[['solid','Заливка'],['underline','Подчёркивание'],['outline','Контур'],['minimal','Минимал']]}),
-      c('Анимированный индикатор','nav.indicator','toggle'),
-      c('Номера вкладок','nav.numbers','toggle'),
-      c('Иконки вкладок','nav.icons','toggle'),
-      c('ЗАГЛАВНЫЕ','nav.uppercase','toggle')
-    ]},
-    { id:'home', icon:'10', title:'Главная', desc:'Контент первого экрана.', controls:[
-      c('Надзаголовок','heroEyebrow','text',{scope:'site'}),
-      c('Заголовок строка 1','heroTitle','text',{scope:'site'}),
-      c('Заголовок строка 2','heroTitleTwo','text',{scope:'site'}),
-      c('Описание','heroText','textarea',{scope:'site'}),
-      c('Статистика','home.showStats','toggle'),
-      c('Подсказка прокрутки','home.showScroll','toggle'),
-      c('Орбита-right','home.showRing','toggle'),
-      c('Бегущая строка','home.showMarquee','toggle')
-    ]},
-    { id:'news', icon:'11', title:'Новости', desc:'Отображение ленты (записи добавляет админ).', controls:[
-      c('Заголовок раздела','newsTitle','text',{scope:'site'}),
-      c('Колонок в ряд','news.perRow','range',{min:1,max:4,step:1}),
-      c('Показывать даты','news.showDates','toggle'),
-      c('Показывать категории','news.showCategories','toggle'),
-      c('Текст пустой ленты','news.emptyText','textarea'),
-      c('Записей на странице','news.pageSize','range',{min:2,max:24,step:2}),
-      c('Сортировка','news.sort','select',{options:[['newest','Сначала новые'],['oldest','Сначала старые'],['title','По названию']]})
-    ]},
-    { id:'about', icon:'12', title:'О нас', desc:'Информация о команде.', controls:[
-      c('Заголовок','aboutHeadline','text',{scope:'site'}),
-      c('Текст','aboutText','textarea',{scope:'site'}),
-      c('Раскладка','about.layout','select',{options:[['grid','Две колонки'],['stack','Одна колонка']]}),
-      c('Теги','about.showTags','toggle'),
-      c('Факты','about.showFacts','toggle')
-    ]},
-    { id:'profile', icon:'13', title:'Профиль', desc:'Аватар и карточка пользователя.', controls:[
+    { id:'profile', icon:'04', title:'Профиль', desc:'Как выглядит ваша карточка профиля.', controls:[
       c('Форма аватара','profile.avatarStyle','select',{options:[['square','Квадрат'],['circle','Круг'],['diamond','Скошенный']]}),
-      c('Размер аватара','profile.avatarSize','range',{min:56,max:130,step:2,unit:'px'}),
-      c('Статистика','profile.showStats','toggle'),
+      c('Размер аватара','profile.avatarSize','range',{min:64,max:120,step:4,unit:'px'}),
       c('Кольцо аватара','profile.ring','toggle'),
+      c('Показывать баннер','profile.showBanner','toggle'),
+      c('Высота баннера','profile.bannerHeight','range',{min:100,max:220,step:10,unit:'px'}),
+      c('Значки','profile.showBadges','toggle'),
+      c('Социальные ссылки','profile.showSocials','toggle'),
+      c('Статистика','profile.showStats','toggle'),
       c('Скрывать почту','privacy.hideEmail','toggle')
     ]},
-    { id:'auth', icon:'14', title:'Вход', desc:'Формы входа и регистрации.', controls:[
-      c('Индикатор пароля','auth.showStrength','toggle'),
-      c('Запомнить меня по умолчанию','auth.rememberDefault','toggle'),
-      c('Кнопка показа пароля','auth.showEye','toggle'),
-      c('3D-наклон карточки','auth.tilt','toggle')
+    { id:'interface', icon:'05', title:'Интерфейс', desc:'Навигация, окна и уведомления.', controls:[
+      c('Стиль навигации','nav.style','select',{options:[['solid','Заливка'],['underline','Подчёркивание'],['outline','Контур'],['minimal','Минимал']]}),
+      c('Индикатор вкладки','nav.indicator','toggle'),
+      c('Номера вкладок','nav.numbers','toggle'),
+      c('Стиль кнопок','buttons.style','select',{options:[['solid','Заливка'],['outline','Контур'],['flat','Плоские']]}),
+      c('Тень кнопок','buttons.shadow','toggle'),
+      c('Подъём карточек','cards.hoverLift','toggle'),
+      c('Размытие окон','modals.blur','range',{min:0,max:18,step:2,unit:'px'}),
+      c('Позиция уведомлений','notifications.position','select',{options:[['bottom-right','Справа внизу'],['bottom-left','Слева внизу'],['top-right','Справа сверху'],['top-left','Слева сверху']]}),
+      c('Время уведомления','notifications.duration','range',{min:1500,max:6000,step:500,unit:'мс'})
     ]},
-    { id:'notifications', icon:'15', title:'Уведомления', desc:'Всплывающие сообщения системы.', controls:[
-      c('Позиция','notifications.position','select',{options:[['bottom-right','Справа внизу'],['bottom-left','Слева внизу'],['top-right','Справа сверху'],['top-left','Слева сверху']]}),
-      c('Время показа','notifications.duration','range',{min:1000,max:8000,step:500,unit:'мс'}),
-      c('Анимация','notifications.animation','select',{options:[['slide','Сдвиг'],['fade','Проявление'],['scale','Масштаб']]}),
-      c('Максимум','notifications.max','range',{min:1,max:10,step:1}),
-      c('Звуковой импульс (визуальный)','notifications.sound','toggle')
-    ]},
-    { id:'buttons', icon:'16', title:'Кнопки', desc:'Форма и поведение кнопок.', controls:[
-      c('Стиль','buttons.style','select',{options:[['solid','Заливка'],['outline','Контур'],['flat','Плоские']]}),
-      c('Радиус','buttons.radius','range',{min:0,max:24,step:1,unit:'px'}),
-      c('Hover','buttons.hover','select',{options:[['lift','Подъём'],['fill','Заливка'],['none','Выключен']]}),
-      c('Тень','buttons.shadow','toggle'),
-      c('ЗАГЛАВНЫЕ','buttons.uppercase','toggle'),
-      c('Иконки стрелок','buttons.icons','toggle')
-    ]},
-    { id:'cards', icon:'17', title:'Карточки', desc:'Оформление карточек и блоков.', controls:[
-      c('Толщина границы','cards.border','range',{min:0,max:3,step:1,unit:'px'}),
-      c('Радиус','cards.radius','range',{min:0,max:28,step:1,unit:'px'}),
-      c('Тень','cards.shadow','toggle'),
-      c('Размытие фона','cards.blur','range',{min:0,max:20,step:2,unit:'px'}),
-      c('Подъём при наведении','cards.hoverLift','toggle'),
-      c('Угловой акцент','cards.corner','toggle')
-    ]},
-    { id:'modals', icon:'18', title:'Окна', desc:'Модальные окна и админ-панель.', controls:[
-      c('Непрозрачность затемнения','modals.opacity','range',{min:40,max:100,step:2,unit:'%'}),
-      c('Размытие фона','modals.blur','range',{min:0,max:24,step:2,unit:'px'}),
-      c('Радиус окна','modals.radius','range',{min:0,max:32,step:2,unit:'px'}),
-      c('Ширина окна','modals.width','range',{min:320,max:900,step:20,unit:'px'}),
-      c('Закрытие по фону','modals.backdropClose','toggle'),
-      c('Анимация','modals.animation','select',{options:[['scale','Масштаб'],['slide','Сдвиг'],['fade','Проявление']]})
-    ]},
-    { id:'motion', icon:'19', title:'Плавность', desc:'Скролл, кривые и появление блоков.', controls:[
-      c('Прокрутка','motion.scroll','select',{options:[['smooth','Плавная'],['auto','Обычная']]}),
-      c('Кривая','motion.easing','select',{options:[['smooth','Плавная'],['snap','Резкая'],['linear','Линейная']]}),
-      c('Дистанция появления','motion.revealDistance','range',{min:0,max:80,step:4,unit:'px'}),
-      c('Stagger','motion.stagger','range',{min:0,max:200,step:10,unit:'мс'}),
-      c('Параллакс','motion.parallax','toggle')
-    ]},
-    { id:'mobile', icon:'20', title:'Мобильная версия', desc:'Переключение ПК / мобильного вида.', controls:[
-      c('Режим отображения','mobile.force','select',{options:[['auto','Авто (по ширине)'],['desktop','ПК версия'],['mobile','Мобильная версия']]}),
-      c('Нижняя навигация','mobile.bottomNav','toggle'),
-      c('Свайпы вкладок','mobile.swipe','toggle'),
-      c('Масштаб интерфейса','mobile.scale','range',{min:.75,max:1.25,step:.05,unit:'x'}),
-      c('Точка переключения','mobile.breakpoint','range',{min:600,max:1400,step:20,unit:'px'})
-    ]},
-    { id:'security', icon:'21', title:'Безопасность', desc:'Правила «надёжного пароля» и вход.', controls:[
-      c('Минимальная длина','security.minLength','range',{min:6,max:20,step:1}),
-      c('Заглавные буквы','security.requireUpper','toggle'),
-      c('Строчные буквы','security.requireLower','toggle'),
-      c('Цифры','security.requireDigit','toggle'),
-      c('Спецсимволы','security.requireSymbol','toggle'),
-      c('Блокировать шаблоны','security.blockCommon','toggle'),
-      c('Срок сессии','security.sessionDays','range',{min:1,max:60,step:1,unit:'дн.'}),
-      c('Попыток входа','security.maxAttempts','range',{min:2,max:10,step:1}),
-      c('Блокировка','security.lockMinutes','range',{min:1,max:60,step:1,unit:'мин.'}),
-      c('Регистрация','security.registration','toggle'),
-      c('Домен почты','security.emailDomain','text',{desc:'* — любой домен'})
-    ]},
-    { id:'privacy', icon:'22', title:'Приватность', desc:'Данные аккаунта и аналитика.', controls:[
-      c('Запоминать сессию','privacy.remember','toggle'),
-      c('Скрывать почту','privacy.hideEmail','toggle'),
-      c('Анонимизировать почту','privacy.anonymize','toggle'),
-      c('Скрывать статистику','privacy.hideStats','toggle'),
-      c('Аналитика (выключена)','privacy.analytics','toggle',{desc:'Ничего не отправляется во внешние сервисы'}),
-      { type:'action', label:'Выйти на всех устройствах', desc:'Удалить текущую сессию.', action:'logoutAll' }
-    ]},
-    { id:'language', icon:'23', title:'Язык', desc:'Язык интерфейса и формат дат.', controls:[
+    { id:'language', icon:'06', title:'Язык', desc:'Язык интерфейса и формат дат.', controls:[
       c('Язык интерфейса','language.ui','select',{options:[['ru','Русский'],['en','English']]}),
       c('Формат даты','language.dateFormat','select',{options:[['ru','Русский'],['en','English']]})
     ]},
-    { id:'data', icon:'24', title:'Данные', desc:'Резервные копии и сброс.', controls:[
-      c('Автосохранение','data.autosave','toggle'),
-      c('Напоминание о бэкапе','data.backupReminder','range',{min:1,max:90,step:1,unit:'дн.'}),
-      c('Режим отладки','data.debug','toggle'),
-      sep('Операции'),
-      { type:'action', label:'Создать резервную копию', action:'backup' },
-      { type:'action', label:'Восстановить из копии', action:'restore' },
-      { type:'action', label:'Экспорт в JSON', action:'export' },
-      { type:'action', label:'Импорт из JSON', action:'import' },
-      { type:'action', label:'Сбросить настройки', action:'resetSettings', desc:'Контент и аккаунты останутся.' },
-      { type:'action', label:'Полный сброс сайта', action:'resetAll', desc:'Удаляет все данные, включая аккаунты.' }
-    ]},
-    { id:'system', icon:'25', title:'Система', desc:'Версия, статус и диагностика.', controls:[
-      c('Версия','system.version','text'),
-      c('Сборка','system.build','text'),
-      c('Режим обслуживания','system.maintenance','toggle'),
-      c('Уведомление на сайте','notice','textarea',{scope:'site'}),
-      sep('Диагностика'),
-      { type:'action', label:'Проверить систему', action:'selfTest' },
-      { type:'action', label:'Открыть админ-панель', action:'openAdmin' },
-      { type:'action', label:'Перезагрузить интерфейс', action:'reload' }
+    { id:'account', icon:'07', title:'Аккаунт', desc:'Только ваши данные и выход из аккаунта.', controls:[
+      sep('Текущий аккаунт'),
+      { type:'action', label:'Мои данные и уровень', desc:'Показать XP, уровень, титулы и клан.', action:'myData' },
+      { type:'action', label:'Сменить пароль', desc:'Откроется форма в профиле.', action:'changePassword' },
+      { type:'action', label:'Выйти из аккаунта', action:'logout' }
     ]}
   ];
 
   const Settings = {
-    tabs, active: 'appearance',
+    tabs, active: 'custom',
 
     init() {
       const nav = $('settingsNav');
-      nav.innerHTML = tabs.map(t => `<button class="setting-tab${t.id === this.active ? ' is-active' : ''}" data-setting="${t.id}"><i>${t.icon}</i><span>${t.title}</span></button>`).join('');
+      nav.innerHTML = `<div class="settings-note">Настройки влияют только на этот аккаунт. Другие посетители видят сайт в его обычном виде. Управление сайтом — в админ-панели.</div>` +
+        tabs.map(t => `<button class="setting-tab${t.id === this.active ? ' is-active' : ''}" data-setting="${t.id}"><i>${t.icon}</i><span>${t.title}</span></button>`).join('');
       nav.addEventListener('click', e => {
         const btn = e.target.closest('[data-setting]');
         if (btn) this.select(btn.dataset.setting);
@@ -2048,44 +2305,39 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       content.innerHTML = `
         <div class="settings-content__head"><div><h3>${A.escapeHtml(tab.title)}</h3><p>${A.escapeHtml(tab.desc)}</p></div><div class="settings-content__index">${tab.icon}</div></div>
         <div class="setting-controls">${tab.controls.map((ctrl, i) => this.controlHtml(ctrl, i)).join('')}</div>
-        <div class="settings-foot"><span>NOTESTEAM / SETTINGS / ${tab.icon}</span><button class="setting-action" id="settingsResetTab">Сбросить раздел</button></div>`;
+        <div class="settings-foot"><span>NOTESTEAM / МОИ НАСТРОЙКИ / ${tab.icon}</span><button class="setting-action" id="settingsResetTab">Сбросить раздел</button></div>`;
       $('settingsResetTab').addEventListener('click', () => this.resetTab(tab));
       this.bindControls(content, tab);
-      UI.observeReveals(content);
+      if (window.UI) UI.observeReveals(content);
     },
 
-    get(ctrl) { return A.getPath(ctrl.scope === 'site' ? A.state.site : A.state.settings, ctrl.path); },
+    get(ctrl) { return A.setting(ctrl.path); },
     set(ctrl, value) {
-      A.setPath(ctrl.scope === 'site' ? A.state.site : A.state.settings, ctrl.path, value);
-      A.save();
+      A.setSetting(ctrl.path, value);
       this.apply();
-      A.emit('settings', { path:ctrl.path, value });
+      A.emit('settings', { path:ctrl.path, value, personal:true });
     },
 
     controlHtml(ctrl, i) {
-      if (ctrl.type === 'separator') return `<div class="setting-row"><div class="setting-row__label"><b style="font:10px/1 var(--font-mono);letter-spacing:2px;color:var(--muted)">${A.escapeHtml(ctrl.label)}</b></div></div>`;
-      if (ctrl.type === 'action') return `<div class="setting-row"><div class="setting-row__label"><b>${A.escapeHtml(ctrl.label)}</b>${ctrl.desc ? `<span>${A.escapeHtml(ctrl.desc)}</span>` : ''}</div><div class="setting-input"><button class="setting-action" data-action="${ctrl.action}">Выполнить →</button></div></div>`;
+      if (ctrl.type === 'separator') return `<div class="setting-row" data-ctrl="${i}"><div class="setting-row__label"><b style="font:10px/1 var(--font-mono);letter-spacing:2px;color:var(--muted)">${A.escapeHtml(ctrl.label)}</b></div></div>`;
+      if (ctrl.type === 'action') return `<div class="setting-row" data-ctrl="${i}"><div class="setting-row__label"><b>${A.escapeHtml(ctrl.label)}</b>${ctrl.desc ? `<span>${A.escapeHtml(ctrl.desc)}</span>` : ''}</div><div class="setting-input"><button class="setting-action" data-action="${ctrl.action}">Выполнить →</button></div></div>`;
       const value = this.get(ctrl);
       let input = '';
       if (ctrl.type === 'toggle') input = `<button class="switch${value ? ' is-on' : ''}" data-input="toggle" aria-pressed="${!!value}"></button>`;
       else if (ctrl.type === 'range') input = `<input type="range" data-input="range" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step}" value="${value}"><span class="range-val">${value}${ctrl.unit || ''}</span>`;
       else if (ctrl.type === 'color') input = `<input type="color" data-input="color" value="${A.escapeHtml(value)}"><span class="range-val">${A.escapeHtml(String(value).toUpperCase())}</span>`;
       else if (ctrl.type === 'select') input = `<select data-input="select">${ctrl.options.map(o => `<option value="${o[0]}"${String(value) === String(o[0]) ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>`;
-      else if (ctrl.type === 'textarea') input = `<textarea data-input="textarea">${A.escapeHtml(value || '')}</textarea>`;
       else input = `<input type="text" data-input="text" value="${A.escapeHtml(value || '')}">`;
-      return `<div class="setting-row"><div class="setting-row__label"><b>${A.escapeHtml(ctrl.label)}</b>${ctrl.desc ? `<span>${A.escapeHtml(ctrl.desc)}</span>` : ''}</div><div class="setting-input">${input}</div></div>`;
+      return `<div class="setting-row" data-ctrl="${i}"><div class="setting-row__label"><b>${A.escapeHtml(ctrl.label)}</b>${ctrl.desc ? `<span>${A.escapeHtml(ctrl.desc)}</span>` : ''}</div><div class="setting-input">${input}</div></div>`;
     },
 
     bindControls(root, tab) {
-      root.querySelectorAll('.setting-row').forEach((row, i) => {
-        const ctrl = tab.controls[i];
+      root.querySelectorAll('.setting-row').forEach(row => {
+        const ctrl = tab.controls[Number(row.dataset.ctrl)];
         if (!ctrl || ctrl.type === 'separator') return;
         const el = row.querySelector('[data-input], [data-action]');
         if (!el) return;
-        if (ctrl.type === 'action') {
-          el.addEventListener('click', () => this.runAction(ctrl.action));
-          return;
-        }
+        if (ctrl.type === 'action') { el.addEventListener('click', () => this.runAction(ctrl.action)); return; }
         const type = el.dataset.input;
         if (type === 'toggle') el.addEventListener('click', () => { const v = !this.get(ctrl); el.classList.toggle('is-on', v); el.setAttribute('aria-pressed', v); this.set(ctrl, v); });
         else if (type === 'range') el.addEventListener('input', () => { row.querySelector('.range-val').textContent = el.value + (ctrl.unit || ''); this.set(ctrl, parseFloat(el.value)); });
@@ -2097,35 +2349,43 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
 
     runAction(action) {
       const actions = {
-        resetPalette: () => { const d = A.defaults.settings.appearance; ['bg','fg','muted','line','panel','accent'].forEach(k => A.state.settings.appearance[k] = d[k]); A.save(); this.apply(); this.select('colors'); UI.toast('Палитра сброшена.'); },
-        logoutAll: () => { A.log('LOGOUT_ALL', 'session'); Auth.logout(); UI.toast('Сессия удалена.'); },
-        backup: () => Admin.functions.find(f => f.id === 'data_backup').run(),
-        restore: () => Admin.functions.find(f => f.id === 'data_restore').run(),
-        export: () => Admin.functions.find(f => f.id === 'data_export').run(),
-        import: () => Admin.functions.find(f => f.id === 'data_import').run(),
-        resetSettings: () => UI.confirm('Сброс настроек', 'Все настройки вернутся к значениям по умолчанию. Контент и аккаунты останутся.', () => { A.state.settings = A.clone(A.defaults.settings); A.save(); this.apply(); this.select(this.active); UI.toast('Настройки сброшены.'); }, true),
-        resetAll: () => UI.confirm('Полный сброс', 'Будут удалены все аккаунты, новости и настройки. Это нельзя отменить.', () => { localStorage.removeItem(A.K); sessionStorage.removeItem(A.SK); localStorage.removeItem(A.SK); location.reload(); }, true),
-        selfTest: () => Admin.functions.find(f => f.id === 'diag_selftest').run(),
-        openAdmin: () => Admin.open(),
-        reload: () => location.reload()
+        resetCustom: () => {
+          const d = A.defaults.settings;
+          Object.keys(A.defaults.settings.appearance).forEach(k => A.setSetting('appearance.' + k, d.appearance[k]));
+          A.setSetting('cards.radius', d.cards.radius);
+          A.setSetting('buttons.radius', d.buttons.radius);
+          A.setSetting('header.logoSize', d.header.logoSize);
+          this.apply(); this.select('custom'); UI.toast('Кастомизация сброшена только для этого аккаунта.');
+        },
+        myData: () => {
+          const u = A.currentUser();
+          if (!u) { UI.toast('Вы не вошли в аккаунт.'); return; }
+          const g = A.gameData(u), lvl = A.levelInfo(g.level), clan = (A.state.game.clans || []).find(c => c.id === g.clanId);
+          UI.alert('Мои данные', `<p><b>${A.escapeHtml(u.name || u.email)}</b> · ${A.escapeHtml(u.email)}</p>
+            <p>Уровень: <b>${lvl.level} · ${A.escapeHtml(lvl.name)}</b> · XP: <b>${g.xp}</b></p>
+            <p>Заданий выполнено: <b>${g.completed.length}</b> · Титулов: <b>${g.titles.length}</b></p>
+            <p>Клан: <b>${A.escapeHtml(clan ? clan.name : 'нет')}</b></p>`);
+        },
+        changePassword: () => { UI.switchTab('auth'); Auth.show('profile'); setTimeout(() => Auth.changePassword(), 200); },
+        logout: () => Auth.logout()
       };
       if (actions[action]) actions[action]();
     },
 
     resetTab(tab) {
-      UI.confirm('Сбросить раздел', 'Настройки раздела «' + tab.title + '» вернутся к значениям по умолчанию.', () => {
+      UI.confirm('Сбросить раздел', 'Настройки раздела «' + tab.title + '» вернутся к значениям по умолчанию только в этом аккаунте.', () => {
         tab.controls.forEach(ctrl => {
           if (!ctrl.path || ctrl.type === 'action') return;
-          const def = A.getPath(ctrl.scope === 'site' ? A.defaults.site : A.defaults.settings, ctrl.path);
-          if (def !== undefined) A.setPath(ctrl.scope === 'site' ? A.state.site : A.state.settings, ctrl.path, def);
+          const def = A.getPath(A.defaults.settings, ctrl.path);
+          if (def !== undefined) A.setSetting(ctrl.path, def);
         });
-        A.save(); this.apply(); this.select(tab.id); UI.toast('Раздел сброшен.');
+        this.apply(); this.select(tab.id); UI.toast('Раздел сброшен.');
       }, true);
     },
 
-    /* apply whole state to DOM/CSS */
+    /* apply effective (base + personal) settings to DOM/CSS */
     apply() {
-      const s = A.state.settings, site = A.state.site;
+      const s = A.settings(), site = A.state.site;
       const root = document.documentElement.style;
       const lum = hex => { const h = String(hex).replace('#',''); const r=parseInt(h.slice(0,2),16)||0, g=parseInt(h.slice(2,4),16)||0, b=parseInt(h.slice(4,6),16)||0; return (r*299+g*587+b*114)/1000; };
       root.setProperty('--bg', s.appearance.bg);
@@ -2138,74 +2398,60 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       root.setProperty('--accent', s.appearance.accent);
       root.setProperty('--accent-invert', lum(s.appearance.accent) > 128 ? '#000' : '#fff');
       root.setProperty('--font', s.appearance.font === 'mono' ? "var(--font-mono)" : s.appearance.font === 'serif' ? "Georgia,'Times New Roman',serif" : "'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif");
-      root.setProperty('--fs', (parseFloat(s.appearance.fontSize) * (A.state.settings.mobile.force === 'mobile' ? s.mobile.scale : 1)) + 'px');
+      root.setProperty('--fs', parseFloat(s.appearance.fontSize) + 'px');
       root.setProperty('--lh', s.appearance.lineHeight);
       root.setProperty('--letter', s.appearance.letterSpacing + 'px');
       root.setProperty('--radius', s.cards.radius + 'px');
       root.setProperty('--radius-btn', s.buttons.radius + 'px');
       root.setProperty('--header-h', s.appearance.headerH + 'px');
       root.setProperty('--nav-gap', s.appearance.navGap + 'px');
-      root.setProperty('--noise-opacity', (s.effects.grain === false ? 0 : s.background.noise) / 100);
+      root.setProperty('--noise-opacity', s.background.noise / 100);
       root.setProperty('--scan-opacity', s.background.scan / 100);
       root.setProperty('--grid-opacity', s.background.grid / 100);
       root.setProperty('--vignette-opacity', s.background.vignette / 100);
-      root.setProperty('--cursor-size', s.cursor.size + 'px');
       root.setProperty('--anim-speed', String(1 / s.animations.speed));
-      root.setProperty('--reveal-distance', s.motion.revealDistance + 'px');
-      root.setProperty('--stagger', s.animations.stagger + 'ms');
       root.setProperty('--overlay-opacity', s.modals.opacity / 100);
       root.setProperty('--overlay-blur', s.modals.blur + 'px');
       root.setProperty('--modal-max', s.modals.width + 'px');
       root.setProperty('--card-border', s.cards.border + 'px');
       root.setProperty('--card-shadow', s.cards.shadow ? '0 12px 32px rgba(0,0,0,.09)' : 'none');
       root.setProperty('--ease', s.motion.easing === 'linear' ? 'linear' : s.motion.easing === 'snap' ? 'cubic-bezier(.2,.9,.1,1)' : 'cubic-bezier(.22,.8,.24,1)');
-      if (s.background.gradient) root.setProperty('--bg', `linear-gradient(160deg, ${s.appearance.bg} 0%, ${s.appearance.panel} ${s.background.gradient}%, ${s.appearance.bg} 100%)`);
-      else root.setProperty('--bg', s.appearance.bg);
+      root.setProperty('--bg', s.background.gradient ? `linear-gradient(160deg, ${s.appearance.bg} 0%, ${s.appearance.panel} ${s.background.gradient}%, ${s.appearance.bg} 100%)` : s.appearance.bg);
       root.setProperty('--scan-duration', s.effects.scanSpeed + 's');
 
       const body = document.body;
       body.classList.toggle('no-anim', !s.animations.master);
       body.classList.toggle('no-hover', !s.animations.hover);
-      body.classList.toggle('headings-upper', !!s.appearance.upperHeadings);
       body.classList.toggle('no-particles', !s.animations.particles || !s.animations.master);
-      body.classList.toggle('no-marquee', !s.animations.marquee || !s.home.showMarquee);
+      body.classList.toggle('no-marquee', !s.animations.marquee);
       body.classList.toggle('no-glitch', !s.animations.glitch);
       body.classList.toggle('no-scan', !s.animations.scanlines || !s.animations.master);
       body.classList.toggle('no-noise', !s.animations.master || !s.effects.grain);
       body.classList.toggle('effect-invert', !!(s.background.invertFx || s.effects.invert));
       body.classList.toggle('header-static', !s.header.sticky);
-      body.classList.toggle('header-transparent', !!s.header.transparent);
       body.classList.toggle('nav-underline', s.nav.style === 'underline');
       body.classList.toggle('nav-outline', s.nav.style === 'outline');
       body.classList.toggle('nav-minimal', s.nav.style === 'minimal');
       body.classList.toggle('nav-no-indicator', !s.nav.indicator);
       body.classList.toggle('nav-no-numbers', !s.nav.numbers);
-      body.classList.toggle('nav-uppercase', !!s.nav.uppercase);
       body.classList.toggle('btn-outline', s.buttons.style === 'outline');
       body.classList.toggle('btn-flat', s.buttons.style === 'flat');
-      body.classList.toggle('btn-no-shadow', !s.buttons.shadow || s.buttons.hover === 'none');
-      body.classList.toggle('btn-uppercase', !!s.buttons.uppercase);
+      body.classList.toggle('btn-no-shadow', !s.buttons.shadow);
       body.classList.toggle('card-no-hover', !s.cards.hoverLift);
-      body.classList.toggle('card-corner', !!s.cards.corner);
-      body.classList.toggle('blur-cards', s.cards.blur > 0);
-      body.classList.toggle('debug', !!s.data.debug);
       body.dataset.density = s.appearance.density;
-      body.dataset.speed = s.animations.speed > 1.4 ? 'fast' : s.animations.speed < .7 ? 'slow' : 'normal';
-      body.dataset.anim = s.animations.master ? 'on' : 'off';
       document.documentElement.style.scrollBehavior = s.motion.scroll === 'smooth' ? 'smooth' : 'auto';
-      const brandLogo = document.getElementById('brandLogo') || document.querySelector('.brand__mark');
+
+      const brandLogo = $('brandLogo');
       if (brandLogo) brandLogo.style.width = brandLogo.style.height = s.header.logoSize + 'px';
-      const preLogo = document.getElementById('preloaderLogo');
+      const preLogo = $('preloaderLogo');
       if (preLogo) preLogo.style.width = preLogo.style.height = Math.round(s.header.logoSize * 1.5) + 'px';
       $('buildBadge').style.display = s.header.badge ? '' : 'none';
       document.querySelector('.hero__side').style.display = s.home.showRing ? '' : 'none';
       $('scrollHint').style.display = s.home.showScroll && s.animations.master ? '' : 'none';
       document.querySelector('.about-tags').style.display = s.about.showTags ? '' : 'none';
       document.querySelector('.about-facts').style.display = s.about.showFacts ? '' : 'none';
-      document.body.classList.toggle('about-stack', s.about.layout === 'stack');
       document.querySelectorAll('.hero__stats').forEach(el => el.style.display = s.home.showStats ? '' : 'none');
-      const newsList = $('newsList');
-      newsList.style.gridTemplateColumns = 'repeat(' + s.news.perRow + ',minmax(0,1fr))';
+      $('newsList').style.gridTemplateColumns = 'repeat(' + s.news.perRow + ',minmax(0,1fr))';
 
       $('brandName').textContent = site.brand;
       $('brandSub').textContent = site.brandSub;
@@ -2217,15 +2463,15 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       $('aboutHeadline').textContent = site.aboutHeadline;
       $('aboutText').textContent = site.aboutText;
       $('footerText').textContent = site.footerText;
-      const notice = $('noticeBar');
       const noticeText = site.notice || (s.system.maintenance ? 'РЕЖИМ ОБСЛУЖИВАНИЯ / САЙТ НА РЕДАКТИРОВАНИИ' : '');
       $('noticeText').textContent = noticeText;
-      notice.hidden = !noticeText;
+      $('noticeBar').hidden = !noticeText;
       $('buildBadge').textContent = 'v' + s.system.version + ' · BETA';
 
-      if (Auth) { Auth.applyAuthSettings(); Auth.renderProfile(A.currentUser() || { name:'', email:'', createdAt:new Date().toISOString(), statusText:'на связи', bio:'' }); }
-      if (UI) { UI.applyLanguage(); UI.setParticlesEnabled(s.animations.particles && s.animations.master); UI.setView(s.mobile.force); }
-      if (Admin) Admin.applySettings?.();
+      if (window.Auth) { Auth.applyAuthSettings(); Auth.renderProfile(A.currentUser() || { name:'', email:'', createdAt:new Date().toISOString(), statusText:'на связи', bio:'' }); }
+      if (window.UI) { UI.applyLanguage(); UI.setParticlesEnabled(s.animations.particles && s.animations.master); }
+      if (window.Game) Game.render();
+      if (window.Admin) Admin.applySettings?.();
     }
   };
 
@@ -2272,7 +2518,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       UI.toast('Ошибка: ' + e.message);
     }
   }
-  function setS(path, value) { A.setSetting(path, value); }
+  function setS(path, value) { A.setGlobalSetting(path, value); }
   function setSite(path, value) { A.setPath(A.state.site, path, value); A.save(); }
   function promptSet(title, label, path, opts) {
     opts = opts || {};
@@ -2311,22 +2557,84 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
   function backups() { try { return JSON.parse(localStorage.getItem(BACKUP_KEY) || '[]'); } catch (e) { return []; } }
   function saveBackups(list) { localStorage.setItem(BACKUP_KEY, JSON.stringify(list.slice(0, 10))); }
 
-  /* ---------------- 1–20: КОНТЕНТ ---------------- */
-  add('Контент','content_news_add','✚','Добавить новость','Создать запись в ленте.',() => UI.prompt('Новая новость',[
-    { key:'title', label:'Заголовок' }, { key:'category', label:'Категория', type:'select', options:A.state.categories.map(c => [c,c]) },
-    { key:'text', label:'Текст', type:'textarea' }, { key:'pinned', label:'Закрепить', type:'select', options:[['no','Нет'],['yes','Да']] }
-  ], v => {
-    if (!v.title.trim() || !v.text.trim()) { UI.toast('Заполните заголовок и текст.'); return false; }
-    A.state.news.unshift({ id:A.uid('news'), title:v.title.trim(), text:v.text.trim(), category:v.category, pinned:v.pinned === 'yes', published:true, authorId:(A.currentUser()||{}).id, createdAt:new Date().toISOString(), views:0 });
-    A.state.stats.newsAdded++; done('Новость добавлена.');
-  }));
-
-  add('Контент','content_news_edit','✎','Редактировать новость','Изменить заголовок и текст записи.',() => newsPicker(n => {
-    UI.prompt('Редактирование', [{ key:'title', label:'Заголовок', value:n.title }, { key:'text', label:'Текст', type:'textarea', value:n.text }], v => {
-      if (!v.title.trim()) return false;
-      n.title = v.title.trim(); n.text = v.text; n.updatedAt = new Date().toISOString(); done('Новость обновлена.');
+  /* ---------------- editors used by several functions ---------------- */
+  function newsEditor(n) {
+    const isNew = !n;
+    n = n || {};
+    UI.prompt(isNew ? 'Новая новость' : 'Редактирование новости', [
+      { key:'title', label:'Заголовок', value:n.title || '' },
+      { key:'category', label:'Категория', type:'select', value:n.category || A.state.categories[0], options:A.state.categories.map(c => [c,c]) },
+      { key:'image', label:'Изображение (файл или ссылка)', type:'image', value:n.image || '' },
+      { key:'text', label:'Текст новости', type:'textarea', rows:8, value:n.text || '' },
+      { key:'published', label:'Публикация', type:'select', value:n.published === false ? 'no' : 'yes', options:[['yes','Опубликована'],['no','Черновик']] },
+      { key:'pinned', label:'Закрепить', type:'select', value:n.pinned ? 'yes' : 'no', options:[['no','Нет'],['yes','Да']] }
+    ], v => {
+      if (!v.title.trim() || !v.text.trim()) { UI.toast('Заполните заголовок и текст.'); return false; }
+      const data = { title:v.title.trim(), text:v.text.trim(), category:v.category, image:v.image.trim(),
+        published:v.published === 'yes', pinned:v.pinned === 'yes', updatedAt:new Date().toISOString() };
+      if (isNew) {
+        A.state.news.unshift(Object.assign({ id:A.uid('news'), authorId:(A.currentUser()||{}).id, createdAt:new Date().toISOString(), views:0 }, data));
+        A.state.stats.newsAdded++;
+      } else Object.assign(n, data);
+      done(isNew ? 'Новость добавлена.' : 'Новость обновлена.');
     });
-  }));
+  }
+  function projectEditor(item) {
+    const isNew = !item;
+    item = item || {};
+    UI.prompt(isNew ? 'Новый проект' : 'Редактирование проекта', [
+      { key:'name', label:'Название', value:item.name || '' },
+      { key:'kind', label:'Тип (PC / ANDROID / WEB)', value:item.kind || 'PC' },
+      { key:'status', label:'Статус', value:item.status || 'В разработке' },
+      { key:'image', label:'Изображение (файл или ссылка)', type:'image', value:item.image || '' },
+      { key:'text', label:'Описание', type:'textarea', rows:5, value:item.text || '' },
+      { key:'link', label:'Ссылка на проект', value:item.link || '' }
+    ], v => {
+      if (!v.name.trim()) { UI.toast('Укажите название проекта.'); return false; }
+      const pages = A.state.site.pages = A.state.site.pages || {};
+      const projects = pages.projects = pages.projects || {};
+      projects.items = Array.isArray(projects.items) ? projects.items : [];
+      const data = { name:v.name.trim(), kind:v.kind.trim() || 'PROJECT', status:v.status.trim(), image:v.image.trim(), text:v.text.trim(), link:v.link.trim() };
+      if (isNew) projects.items.push(Object.assign({ id:A.uid('project') }, data));
+      else Object.assign(item, data);
+      done(isNew ? 'Проект добавлен.' : 'Проект обновлён.');
+    });
+  }
+  function teamEditor() {
+    const list = (A.state.team || []).map((m, i) => `<div class="team-edit-row"><span>${String(i + 1).padStart(2,'0')}</span>
+      <img src="${esc(m.avatar || A.logoUrl())}" alt=""><div><b>${esc(m.name)}</b><small>${esc(m.role || '')} ${m.visible === false ? '· СКРЫТ' : ''}</small></div>
+      <button class="btn btn--ghost btn--sm" data-team-edit="${esc(m.id)}">Редактировать →</button></div>`).join('');
+    const box = UI.openModal(`<div class="modal-box__head"><div><h3>Редактор команды</h3><p>Все участники и быстрая редакция карточки.</p></div><button class="modal-box__close">×</button></div>
+      <div class="team-edit-list">${list || '<div class="game-empty">Участников пока нет.</div>'}</div>
+      <div class="modal-actions"><button class="btn btn--ghost" data-team-add>＋ Добавить участника</button><button class="btn btn--primary" data-team-close>Готово →</button></div>`);
+    box.querySelector('[data-team-close]').addEventListener('click', () => UI.closeModal());
+    box.querySelector('[data-team-add]').addEventListener('click', () => { UI.closeModal(); Admin.run('team_add'); });
+    box.querySelectorAll('[data-team-edit]').forEach(btn => btn.addEventListener('click', () => {
+      const m = A.state.team.find(x => x.id === btn.dataset.teamEdit);
+      if (!m) return;
+      UI.closeModal();
+      const s = m.socials || {};
+      UI.prompt('Участник: ' + m.name, [
+        { key:'name', label:'Имя', value:m.name || '' }, { key:'role', label:'Роль', value:m.role || '' },
+        { key:'title', label:'Заголовок', value:m.title || '' }, { key:'order', label:'Порядок', type:'number', value:String(m.order || 1) },
+        { key:'bio', label:'О себе', type:'textarea', rows:4, value:m.bio || '' },
+        { key:'avatar', label:'Аватарка (файл или ссылка)', type:'image', value:m.avatar || '' },
+        { key:'telegram', label:'Telegram', value:s.telegram || '' }, { key:'github', label:'GitHub', value:s.github || '' },
+        { key:'email', label:'Почта', value:s.email || '' }, { key:'website', label:'Сайт', value:s.website || '' },
+        { key:'visible', label:'Видимость', type:'select', value:m.visible === false ? 'no' : 'yes', options:[['yes','Виден всем'],['no','Скрыт']] }
+      ], v => {
+        m.name = v.name.trim() || m.name; m.role = v.role.trim(); m.title = v.title.trim();
+        m.bio = v.bio.trim(); m.avatar = v.avatar.trim(); m.order = Number(v.order) || 1;
+        m.socials = { telegram:v.telegram.trim(), github:v.github.trim(), email:v.email.trim(), website:v.website.trim() };
+        m.visible = v.visible === 'yes';
+        done('Карточка обновлена.');
+      });
+    }));
+  }
+
+  /* ---------------- 1–20: КОНТЕНТ ---------------- */
+  add('Контент','content_news_add','✚','Добавить новость','Заголовок, текст, изображение и статус.',() => newsEditor(null));
+  add('Контент','content_news_edit','✎','Редактировать новость','Изменить текст, картинку, категорию и публикацию.',() => newsPicker(n => newsEditor(n)));
 
   add('Контент','content_news_delete','✕','Удалить новость','Удалить выбранную запись.',() => newsPicker(n => UI.confirm('Удаление записи', 'Удалить «' + n.title + '»?', () => {
     A.state.news = A.state.news.filter(x => x.id !== n.id); A.state.stats.newsDeleted++; done('Новость удалена.');
@@ -2681,26 +2989,33 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     } catch (e) { UI.toast('Ошибка JSON: ' + e.message); return false; }
   }));
 
+  add('Команда','team_editor','▦','Редактор команды','Открыть меню с редакцией всех карточек.',() => teamEditor());
+
+  add('Сайт','site_editor','◈','Полный редактор сайта','Все тексты сайта, логотип и уведомление в одном окне.',() => {
+    const s = A.state.site;
+    UI.prompt('Редактор сайта', [
+      { key:'brand', label:'Название', value:s.brand || '' }, { key:'brandSub', label:'Подзаголовок', value:s.brandSub || '' },
+      { key:'logo', label:'Логотип (файл или ссылка)', type:'image', value:s.logo || '' },
+      { key:'heroEyebrow', label:'Надзаголовок', value:s.heroEyebrow || '' },
+      { key:'heroTitle', label:'Заголовок, строка 1', value:s.heroTitle || '' },
+      { key:'heroTitleTwo', label:'Заголовок, строка 2', value:s.heroTitleTwo || '' },
+      { key:'heroText', label:'Описание на главной', type:'textarea', rows:4, value:s.heroText || '' },
+      { key:'newsTitle', label:'Заголовок новостей', value:s.newsTitle || '' },
+      { key:'aboutHeadline', label:'Заголовок «О нас»', value:s.aboutHeadline || '' },
+      { key:'aboutText', label:'Текст «О нас»', type:'textarea', rows:4, value:s.aboutText || '' },
+      { key:'footerText', label:'Текст в подвале', value:s.footerText || '' },
+      { key:'notice', label:'Уведомление на сайте', value:s.notice || '' }
+    ], v => { Object.assign(A.state.site, v); done('Сайт отредактирован.'); });
+  });
+
   add('Сайт','page_projects_main','▤','Вкладка «Проекты»','Заголовок, лид и описание раздела.',() => {
     const p = pages().projects = pages().projects || {};
     UI.prompt('Раздел проектов', [{ key:'title', label:'Заголовок', value:p.title || '' }, { key:'lead', label:'Лид', value:p.lead || '' }, { key:'text', label:'Описание', type:'textarea', value:p.text || '' }], v => {
       Object.assign(p, v); done('Раздел «Проекты» обновлён.');
     });
   });
-  add('Сайт','page_project_add','✚','Добавить проект','Новая карточка в разделе проектов.',() => UI.prompt('Новый проект', [
-    { key:'name', label:'Название' }, { key:'kind', label:'Тип (PC / ANDROID / WEB)' },
-    { key:'text', label:'Описание', type:'textarea' }, { key:'status', label:'Статус' }, { key:'link', label:'Ссылка' }
-  ], v => {
-    if (!v.name.trim()) { UI.toast('Укажите название.'); return false; }
-    const p = pages().projects = pages().projects || {};
-    p.items = p.items || []; p.items.push(v);
-    done('Проект добавлен.');
-  }));
-  add('Сайт','page_project_edit','✎','Редактировать проект','Изменить карточку проекта.',() => projectPicker((item) => UI.prompt('Проект', [
-    { key:'name', label:'Название', value:item.name || '' }, { key:'kind', label:'Тип', value:item.kind || '' },
-    { key:'text', label:'Описание', type:'textarea', value:item.text || '' }, { key:'status', label:'Статус', value:item.status || '' },
-    { key:'link', label:'Ссылка', value:item.link || '' }
-  ], v => { Object.assign(item, v); done('Проект обновлён.'); })));
+  add('Сайт','page_project_add','✚','Добавить проект','Название, изображение, текст и ссылка.',() => projectEditor(null));
+  add('Сайт','page_project_edit','✎','Редактировать проект','Полная редакция карточки проекта, включая картинку.',() => projectPicker(item => projectEditor(item)));
   add('Сайт','page_project_delete','✕','Удалить проект','Убрать карточку проекта.',() => projectPicker((item, i) => UI.confirm('Удаление', 'Удалить проект «' + item.name + '»?', () => {
     pages().projects.items.splice(i, 1); done('Проект удалён.');
   }, true)));
@@ -2765,6 +3080,163 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     UI.prompt('Выберите вкладку', [{ key:'id', label:'Вкладка', type:'select', options:list.map(t => [t.id, t.label]) }], v => cb(list.find(t => t.id === v.id)));
   }
 
+  /* ---------------- игровая система ---------------- */
+  const game = () => A.state.game = (A.state.game && typeof A.state.game === 'object') ? A.state.game : A.clone(A.defaults.game);
+  function pickFrom(items, title, label, cb, textFn) {
+    if (!items || !items.length) { UI.toast('Список пуст.'); return; }
+    UI.prompt(title, [{ key:'id', label, type:'select', options:items.map(x => [x.id, textFn ? textFn(x) : (x.name || x.title || x.id)]) }], v => {
+      const found = items.find(x => String(x.id) === String(v.id));
+      if (found) cb(found);
+    });
+  }
+  const levelLabel = l => String(l.level).padStart(2,'0') + ' · ' + (l.name || 'Уровень') + ' (' + (l.xp || 0) + ' XP)';
+  const taskLabel = t => (t.title || 'Задание') + ' · +' + (t.xp || 0) + ' XP';
+  const titleLabel = t => (t.icon || '✳') + ' ' + (t.name || 'Титул');
+  const clanLabel = c => '[' + (c.tag || 'CLAN') + '] ' + (c.name || 'Клан');
+
+  add('Уровни','game_level_add','✚','Создать уровень','Новая ступень с порогом XP.',() => UI.prompt('Новый уровень', [
+    { key:'level', label:'Номер уровня', type:'number', value:String((game().levels || []).length + 1) },
+    { key:'name', label:'Название', value:'Новый уровень' },
+    { key:'xp', label:'Нужно XP', type:'number', value:'100' },
+    { key:'icon', label:'Метка', value:String((game().levels || []).length + 1).padStart(2,'0') },
+    { key:'desc', label:'Описание', type:'textarea', value:'Новая ступень роста.' }
+  ], v => {
+    const g = game(); g.levels = g.levels || [];
+    g.levels.push({ level:Number(v.level) || g.levels.length + 1, name:v.name.trim(), xp:Number(v.xp) || 0, icon:v.icon.trim(), desc:v.desc.trim() });
+    g.levels.sort((a,b) => a.level - b.level); done('Уровень создан.');
+  }));
+  add('Уровни','game_level_edit','✎','Редактировать уровень','Название, XP и описание ступени.',() => pickFrom(game().levels, 'Уровень', 'Выберите уровень', l => UI.prompt('Уровень ' + l.level, [
+    { key:'name', label:'Название', value:l.name || '' }, { key:'xp', label:'Нужно XP', type:'number', value:String(l.xp || 0) },
+    { key:'icon', label:'Метка', value:l.icon || '' }, { key:'desc', label:'Описание', type:'textarea', value:l.desc || '' }
+  ], v => { Object.assign(l, { name:v.name.trim(), xp:Number(v.xp) || 0, icon:v.icon.trim(), desc:v.desc.trim() }); done('Уровень обновлён.'); }), levelLabel));
+  add('Уровни','game_level_delete','－','Удалить уровень','Убрать ступень из системы.',() => pickFrom(game().levels, 'Удалить уровень', 'Выберите уровень', l => UI.confirm('Удаление', 'Удалить уровень «' + l.name + '»?', () => {
+    game().levels = game().levels.filter(x => x !== l); done('Уровень удалён.');
+  }, true), levelLabel));
+  add('Уровни','game_levels_view','☰','Все уровни','Показать таблицу уровней.',() => UI.alert('Уровни', '<ol>' + (game().levels || []).map(l => '<li><b>' + esc(l.name) + '</b> — ' + (l.xp || 0) + ' XP</li>').join('') + '</ol>'));
+
+  add('Задания','game_task_add','✚','Создать задание','Новое задание с наградой XP.',() => UI.prompt('Новое задание', [
+    { key:'title', label:'Название', value:'Новое задание' }, { key:'desc', label:'Описание', type:'textarea', value:'Что нужно сделать?' },
+    { key:'xp', label:'Награда XP', type:'number', value:'20' }, { key:'category', label:'Категория', value:'Общее' },
+    { key:'repeat', label:'Повтор', type:'select', value:'once', options:[['once','Один раз'],['daily','Ежедневно']] },
+    { key:'active', label:'Активно', type:'select', value:'yes', options:[['yes','Да'],['no','Нет']] }
+  ], v => {
+    const g = game(); g.tasks = g.tasks || [];
+    g.tasks.push({ id:A.uid('task'), title:v.title.trim(), desc:v.desc.trim(), xp:Number(v.xp) || 0,
+      category:v.category.trim(), repeat:v.repeat, active:v.active === 'yes' });
+    done('Задание создано.');
+  }));
+  add('Задания','game_task_edit','✎','Редактировать задание','Изменить текст, XP и тип повтора.',() => pickFrom(game().tasks, 'Задание', 'Выберите задание', t => UI.prompt('Задание', [
+    { key:'title', label:'Название', value:t.title || '' }, { key:'desc', label:'Описание', type:'textarea', value:t.desc || '' },
+    { key:'xp', label:'Награда XP', type:'number', value:String(t.xp || 0) }, { key:'category', label:'Категория', value:t.category || '' },
+    { key:'repeat', label:'Повтор', type:'select', value:t.repeat || 'once', options:[['once','Один раз'],['daily','Ежедневно']] },
+    { key:'active', label:'Активно', type:'select', value:t.active === false ? 'no' : 'yes', options:[['yes','Да'],['no','Нет']] }
+  ], v => { Object.assign(t, { title:v.title.trim(), desc:v.desc.trim(), xp:Number(v.xp) || 0, category:v.category.trim(), repeat:v.repeat, active:v.active === 'yes' }); done('Задание обновлено.'); }), taskLabel));
+  add('Задания','game_task_toggle','⇄','Включить / выключить задание','Скрыть или вернуть задание в список.',() => pickFrom(game().tasks, 'Задание', 'Выберите задание', t => { t.active = t.active === false; done(t.active ? 'Задание включено.' : 'Задание выключено.'); }, taskLabel));
+  add('Задания','game_task_delete','－','Удалить задание','Убрать задание из системы.',() => pickFrom(game().tasks, 'Удалить задание', 'Выберите задание', t => UI.confirm('Удаление', 'Удалить задание «' + t.title + '»?', () => {
+    game().tasks = game().tasks.filter(x => x !== t); done('Задание удалено.');
+  }, true), taskLabel));
+
+  add('Титулы','game_title_add','✚','Создать титул','Новый титул и условие его получения.',() => UI.prompt('Новый титул', [
+    { key:'name', label:'Название', value:'Новый титул' }, { key:'icon', label:'Значок', value:'✳' },
+    { key:'desc', label:'Описание', type:'textarea', value:'За что получается?' },
+    { key:'type', label:'Условие', type:'select', value:'level', options:[['level','Уровень'],['task','Задание'],['clan','Клан'],['manual','Вручную']] },
+    { key:'value', label:'Значение (уровень или ID задания)', value:'2' }
+  ], v => {
+    const g = game(); g.titles = g.titles || [];
+    g.titles.push({ id:A.uid('title'), name:v.name.trim(), icon:v.icon.trim() || '✳', desc:v.desc.trim(),
+      condition:{ type:v.type, value:v.type === 'level' ? Number(v.value) || 1 : v.value.trim() } });
+    done('Титул создан.');
+  }));
+  add('Титулы','game_title_edit','✎','Редактировать титул','Название, описание и условие.',() => pickFrom(game().titles, 'Титул', 'Выберите титул', t => {
+    const c = t.condition || {};
+    UI.prompt('Титул', [
+      { key:'name', label:'Название', value:t.name || '' }, { key:'icon', label:'Значок', value:t.icon || '' },
+      { key:'desc', label:'Описание', type:'textarea', value:t.desc || '' },
+      { key:'type', label:'Условие', type:'select', value:c.type || 'manual', options:[['level','Уровень'],['task','Задание'],['clan','Клан'],['manual','Вручную']] },
+      { key:'value', label:'Значение', value:String(c.value == null ? '' : c.value) }
+    ], v => { Object.assign(t, { name:v.name.trim(), icon:v.icon.trim(), desc:v.desc.trim(),
+      condition:{ type:v.type, value:v.type === 'level' ? Number(v.value) || 1 : v.value.trim() } }); done('Титул обновлён.'); });
+  }, titleLabel));
+  add('Титулы','game_title_delete','－','Удалить титул','Убрать титул из системы.',() => pickFrom(game().titles, 'Удалить титул', 'Выберите титул', t => UI.confirm('Удаление', 'Удалить титул «' + t.name + '»?', () => {
+    game().titles = game().titles.filter(x => x !== t); done('Титул удалён.');
+  }, true), titleLabel));
+  add('Титулы','game_title_give','★','Выдать титул вручную','Назначить титул выбранному пользователю.',() => userPicker(u => pickFrom(game().titles, 'Титул', 'Выберите титул', t => {
+    const g = A.gameData(u);
+    if (!g.titles.includes(t.id)) { g.titles.push(t.id); A.save(); if (window.API && API.enabled) API.schedulePush(); }
+    done('Титул выдан: ' + (u.name || u.email));
+  }, titleLabel)));
+
+  add('Кланы','game_clan_add','✚','Создать клан','Новый клан с тегом и эмблемой.',() => UI.prompt('Новый клан', [
+    { key:'name', label:'Название', value:'Новый клан' }, { key:'tag', label:'Тег', value:'NT' },
+    { key:'emblem', label:'Эмблема (2–3 символа)', value:'NT' }, { key:'desc', label:'Описание', type:'textarea', value:'О команде клана.' }
+  ], v => {
+    const g = game(); g.clans = g.clans || [];
+    g.clans.push({ id:A.uid('clan'), name:v.name.trim(), tag:v.tag.trim().toUpperCase(), emblem:v.emblem.trim().slice(0,4) || 'NT',
+      desc:v.desc.trim(), ownerId:(A.currentUser() || {}).id || 'admin_root', members:[], createdAt:new Date().toISOString() });
+    done('Клан создан.');
+  }));
+  add('Кланы','game_clan_edit','✎','Редактировать клан','Название, тег, эмблема и описание.',() => pickFrom(game().clans, 'Клан', 'Выберите клан', c => UI.prompt('Клан', [
+    { key:'name', label:'Название', value:c.name || '' }, { key:'tag', label:'Тег', value:c.tag || '' },
+    { key:'emblem', label:'Эмблема', value:c.emblem || '' }, { key:'desc', label:'Описание', type:'textarea', value:c.desc || '' }
+  ], v => { Object.assign(c, { name:v.name.trim(), tag:v.tag.trim().toUpperCase(), emblem:v.emblem.trim().slice(0,4), desc:v.desc.trim() }); done('Клан обновлён.'); }), clanLabel));
+  add('Кланы','game_clan_delete','－','Удалить клан','Убрать клан и очистить Membership.',() => pickFrom(game().clans, 'Удалить клан', 'Выберите клан', c => UI.confirm('Удаление', 'Удалить клан «' + c.name + '»?', () => {
+    game().clans = game().clans.filter(x => x !== c);
+    A.state.users.forEach(u => { if (A.gameData(u).clanId === c.id) u.game.clanId = ''; });
+    done('Клан удалён.');
+  }, true), clanLabel));
+  add('Кланы','game_clan_member_add','＋','Добавить в клан','Назначить участника в выбранный клан.',() => pickFrom(game().clans, 'Клан', 'Выберите клан', c => userPicker(u => {
+    c.members = c.members || [];
+    if (!c.members.includes(u.id)) c.members.push(u.id);
+    A.gameData(u).clanId = c.id; A.checkTitles(u); done(u.name + ' → ' + c.name);
+  }), clanLabel));
+  add('Кланы','game_clan_member_remove','－','Убрать из клана','Удалить участника из клана.',() => pickFrom(game().clans, 'Клан', 'Выберите клан', c => pickFrom(
+    (A.state.users || []).filter(u => (c.members || []).includes(u.id)), 'Участник', 'Выберите участника', u => {
+      c.members = (c.members || []).filter(id => id !== u.id);
+      if (A.gameData(u).clanId === c.id) u.game.clanId = '';
+      done(u.name + ' удалён из клана.');
+    }, u => u.name || u.email), clanLabel));
+
+  add('Игроки','game_xp_award','✦','Начислить XP','Выдать опыт пользователю вручную.',() => userPicker(u => UI.prompt('Начисление XP', [
+    { key:'xp', label:'Количество XP', type:'number', value:'25' }, { key:'reason', label:'Причина', value:'Награда администратора' }
+  ], v => { A.awardXp(u.id, Number(v.xp) || 0, v.reason); done('XP начислено: ' + (u.name || u.email)); })));
+  add('Игроки','game_card_edit','▣','Редактор карточки программиста','Специальность, навыки и описание карточки.',() => userPicker(u => {
+    const g = A.gameData(u);
+    UI.prompt('Карточка: ' + (u.name || u.email), [
+      { key:'specialty', label:'Специальность', value:g.card.specialty || '' },
+      { key:'skills', label:'Навыки через запятую', value:(g.card.skills || []).join(', ') },
+      { key:'bio', label:'О себе', type:'textarea', value:g.card.bio || '' },
+      { key:'github', label:'GitHub', value:g.card.github || '' }
+    ], v => {
+      g.card = Object.assign(g.card, { specialty:v.specialty.trim(), skills:v.skills.split(',').map(s => s.trim()).filter(Boolean).slice(0,8),
+        bio:v.bio.trim(), github:v.github.trim() });
+      done('Карточка обновлена.');
+    });
+  }));
+  add('Игроки','game_progress_view','◉','Прогресс пользователя','Показать уровень, XP, титулы и клан.',() => userPicker(u => {
+    const g = A.gameData(u), lvl = A.levelInfo(g.level), clan = (game().clans || []).find(c => c.id === g.clanId);
+    UI.alert('Прогресс: ' + (u.name || u.email), `<p>Уровень: <b>${lvl.level} · ${esc(lvl.name)}</b> · XP: <b>${g.xp}</b></p>
+      <p>Заданий: ${g.completed.length} · Титулов: ${g.titles.length} · Клан: ${esc(clan ? clan.name : 'нет')}</p>`);
+  }));
+
+  add('Мониторинг','sys_online','◉','Список онлайна','Кто сейчас на сайте.',() => {
+    const show = users => UI.alert('Онлайн', (users || []).map(u => `<div class="log-row"><b>${esc(u.name || u.email)}</b> · ${esc(u.email)}<br><small>${esc(u.role === 'admin' ? 'ADMIN' : 'USER')} · был(а) ${esc(new Date(u.lastSeen).toLocaleTimeString('ru-RU'))}</small></div>`).join('') || '<p>Сейчас никого нет в сети.</p>');
+    if (window.API && API.enabled && API.admin && API.online) {
+      API.online().then(data => { show(data.users || []); done('Список онлайна обновлён.'); })
+        .catch(e => UI.toast('Ошибка: ' + e.message));
+      return;
+    }
+    show(A.onlineUsers()); done('Список онлайна открыт.');
+  });
+  add('Мониторинг','sys_logs_filter','≡','Логи с фильтром','Последние события с фильтрацией.',() => UI.prompt('Фильтр логов', [
+    { key:'filter', label:'Тип', type:'select', value:'all', options:[['all','Все'],['error','Ошибки'],['login','Входы'],['admin','Админ'],['game','Игра']] },
+    { key:'limit', label:'Количество', type:'number', value:'50' }
+  ], v => {
+    const limit = Math.min(200, Number(v.limit) || 50);
+    const logs = (A.state.logs || []).filter(l => v.filter === 'all' || l.action.toLowerCase().includes(v.filter === 'login' ? 'login' : v.filter === 'admin' ? 'admin' : v.filter === 'game' ? 'xp_' : 'error')).slice(0, limit);
+    UI.alert('Логи', logs.map(l => `<div class="log-row"><b>${esc(l.action)}</b> · ${esc(l.detail)}<br><small>${esc(l.ts)}</small></div>`).join('') || '<p>Событий не найдено.</p>');
+    done('Логи открыты.');
+  }));
+
   /* ---------------- panel ---------------- */
   const Admin = {
     functions: F, openCount: 0, category: 'Все', query: '',
@@ -2799,7 +3271,9 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       const cats = ['Все'].concat(Array.from(new Set(F.map(f => f.cat))));
       $('adminCats').innerHTML = cats.map(cat => `<button class="admin-cat${cat === this.category ? ' is-active' : ''}" data-cat="${cat}">${cat.toUpperCase()} · ${cat === 'Все' ? F.length : F.filter(f => f.cat === cat).length}</button>`).join('');
       $('adminCats').querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
-        this.category = btn.dataset.cat; this.renderCats(); this.renderList();
+        const cat = btn.dataset.cat;
+        if (cat === 'Команда') { this.run('team_editor'); return; }
+        this.category = cat; this.renderCats(); this.renderList();
       }));
       $('adminCount').textContent = F.length;
     },
@@ -2836,6 +3310,218 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
 })();
 
 
+/* === game.js === */
+/* =========================================================
+   game.js — levels, tasks, titles, programmer cards,
+   leaderboard and clans. Opened from the profile icon.
+   ========================================================= */
+(function () {
+  'use strict';
+  const A = window.App;
+  const $ = id => document.getElementById(id);
+  const esc = A.escapeHtml;
+
+  const Game = {
+    section: 'levels',
+
+    init() {
+      const overlay = $('gameOverlay');
+      if (!overlay) return;
+      $('gameClose').addEventListener('click', () => this.close());
+      overlay.addEventListener('click', e => { if (e.target === overlay) this.close(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) this.close();
+      });
+      $('gameNav').addEventListener('click', e => {
+        const btn = e.target.closest('[data-game]');
+        if (!btn) return;
+        this.section = btn.dataset.game;
+        this.render();
+      });
+      $('gameContent').addEventListener('click', e => {
+        const task = e.target.closest('[data-task]');
+        if (task) {
+          const user = A.currentUser();
+          if (!user) { UI.toast('Войдите в аккаунт, чтобы выполнять задания.'); UI.switchTab('auth'); Auth.show('login'); return; }
+          if (A.completeTask(user.id, task.dataset.task)) {
+            A.log('TASK_DONE', task.dataset.task);
+            this.render();
+            UI.toast('Задание выполнено. XP начислен.');
+          } else UI.toast('Это задание уже выполнено.');
+          return;
+        }
+        const join = e.target.closest('[data-clan-join]');
+        if (join) { this.setClan(join.dataset.clanJoin); return; }
+        const leave = e.target.closest('[data-clan-leave]');
+        if (leave) { this.setClan(''); return; }
+      });
+      this.render();
+    },
+
+    open(section) {
+      if (section === 'admin') { if (window.Admin) Admin.open(); return; }
+      this.section = section || 'levels';
+      $('gameOverlay').classList.add('is-open');
+      $('gameOverlay').setAttribute('aria-hidden', 'false');
+      A.log('GAME_OPEN', this.section);
+      this.render();
+    },
+    close() {
+      $('gameOverlay').classList.remove('is-open');
+      $('gameOverlay').setAttribute('aria-hidden', 'true');
+    },
+
+    setClan(id) {
+      const user = A.currentUser();
+      if (!user) { UI.toast('Сначала войдите в аккаунт.'); return; }
+      const g = A.gameData(user);
+      g.clanId = id;
+      A.checkTitles(user);
+      A.save();
+      if (window.API && API.enabled) API.schedulePush();
+      A.log('CLAN_JOIN', id || 'leave');
+      UI.toast(id ? 'Вы вступили в клан.' : 'Вы покинули клан.');
+      this.render();
+      if (window.Auth) Auth.renderProfile(user);
+    },
+
+    summary() {
+      const user = A.currentUser();
+      if (!user) return `<div class="game-guest"><b>Вы не вошли в аккаунт</b><p>Войдите, чтобы видеть свой уровень, выполнять задания и вступать в клан.</p><button class="btn btn--primary" id="gameLoginBtn">Войти →</button></div>`;
+      const g = A.gameData(user), lvl = A.levelInfo(g.level), next = (A.state.game.levels || []).find(l => Number(l.level) === Number(g.level) + 1);
+      const clan = (A.state.game.clans || []).find(c => c.id === g.clanId);
+      const pct = next ? Math.min(100, Math.round((g.xp - lvl.xp) / Math.max(1, next.xp - lvl.xp) * 100)) : 100;
+      return `<div class="game-summary">
+        <div class="game-summary__main"><span class="game-kicker">ВАШ ПРОФИЛЬ</span><h3>${esc(user.name || user.email)}</h3>
+          <p>${esc(A.profile(user).title || lvl.name)} · ${esc(clan ? clan.name : 'без клана')}</p></div>
+        <div class="game-summary__level"><span>УРОВЕНЬ</span><b>${String(g.level).padStart(2,'0')}</b><small>${esc(lvl.name)}</small></div>
+        <div class="game-summary__xp"><span>ОПЫТ · ${g.xp} XP</span><div class="game-progress"><i style="width:${pct}%"></i></div><small>${next ? 'До уровня ' + next.level + ': ' + Math.max(0, next.xp - g.xp) + ' XP' : 'Максимальный уровень достигнут'}</small></div>
+      </div>`;
+    },
+
+    render() {
+      const content = $('gameContent');
+      if (!content) return;
+      document.querySelectorAll('.game-nav__btn').forEach(b => b.classList.toggle('is-active', b.dataset.game === this.section));
+      const parts = { levels:() => this.levels(), tasks:() => this.tasks(), titles:() => this.titles(),
+        cards:() => this.cards(), leaderboard:() => this.leaderboard(), clans:() => this.clans() };
+      content.innerHTML = (parts[this.section] || parts.levels)();
+      const user = A.currentUser();
+      const foot = $('gameFootXp');
+      if (foot) foot.textContent = user ? 'XP: ' + A.gameData(user).xp : 'Гостевой режим';
+      const login = $('gameLoginBtn');
+      if (login) login.addEventListener('click', () => { this.close(); UI.switchTab('auth'); Auth.show('login'); });
+    },
+
+    levels() {
+      const user = A.currentUser(), g = user ? A.gameData(user) : { level:1, xp:0 };
+      const list = (A.state.game.levels || []).map(l => {
+        const done = g.level >= Number(l.level), current = g.level === Number(l.level);
+        return `<div class="game-row ${done ? 'is-done' : ''} ${current ? 'is-current' : ''}">
+          <span class="game-row__idx">${esc(l.icon || String(l.level).padStart(2,'0'))}</span>
+          <div><b>${esc(l.name)}</b><small>${esc(l.desc || '')}</small></div>
+          <span class="game-row__meta">${l.xp} XP ${current ? '· ВЫ ЗДЕСЬ' : done ? '· ПРОЙДЕН' : ''}</span></div>`;
+      }).join('');
+      return `${this.summary()}
+        <div class="game-block"><div class="game-block__head"><h3>Все уровни</h3><span>${(A.state.game.levels || []).length} ступеней роста</span></div><div class="game-rows">${list}</div></div>
+        <div class="game-help"><b>Для чего это нужно?</b><p>Уровни показывают прогресс команды и помогают понять, кто с каким опытом работает над проектами. XP начисляется за задания, которые создаёт администратор. Это не просто цифры: каждый уровень открывает новые титулы и повышает вашу карточку программиста в лидерборде.</p></div>`;
+    },
+
+    tasks() {
+      const user = A.currentUser(), g = user ? A.gameData(user) : null;
+      const today = new Date().toISOString().slice(0, 10);
+      const list = (A.state.game.tasks || []).filter(t => t.active !== false).map(t => {
+        const done = g && (t.repeat === 'daily' ? (g.daily.date === today && g.daily.ids.includes(t.id)) : g.completed.includes(t.id));
+        return `<div class="game-row ${done ? 'is-done' : ''}">
+          <span class="game-row__idx">${done ? '✓' : '○'}</span>
+          <div><b>${esc(t.title)}</b><small>${esc(t.desc || '')} · ${esc(t.category || 'Общее')}</small></div>
+          <span class="game-row__meta">+${t.xp} XP</span>
+          ${done ? '<span class="game-row__tag">ВЫПОЛНЕНО</span>' : `<button class="btn btn--ghost btn--sm" data-task="${esc(t.id)}">Выполнить →</button>`}
+        </div>`;
+      }).join('');
+      return `${this.summary()}
+        <div class="game-block"><div class="game-block__head"><h3>Задания</h3><span>Разовые и ежедневные</span></div><div class="game-rows">${list || '<div class="game-empty">Заданий пока нет. Их добавит администратор.</div>'}</div></div>
+        <div class="game-help"><b>Как выполнять?</b><p>Нажмите «Выполнить» — XP будет начислен автоматически. Разовое задание засчитывается один раз, ежедневное — один раз в сутки. Новые задания и награды создаёт администратор в админ-панели.</p></div>`;
+    },
+
+    conditionText(c) {
+      c = c || {};
+      if (c.type === 'level') return 'Достигнуть ' + c.value + ' уровня';
+      if (c.type === 'task') {
+        const t = (A.state.game.tasks || []).find(x => x.id === c.value);
+        return 'Выполнить задание: ' + (t ? t.title : c.value);
+      }
+      if (c.type === 'clan') return 'Вступить в клан';
+      return 'Назначается администратором';
+    },
+    titles() {
+      const user = A.currentUser(), g = user ? A.gameData(user) : { titles:[] };
+      const list = (A.state.game.titles || []).map(t => {
+        const has = g.titles.includes(t.id);
+        return `<div class="game-title ${has ? 'is-unlocked' : ''}">
+          <div class="game-title__icon">${esc(t.icon || '✳')}</div>
+          <div><b>${esc(t.name)}</b><small>${esc(t.desc || '')}</small><span>${this.conditionText(t.condition)}</span></div>
+          <span class="game-row__tag">${has ? 'ПОЛУЧЕН' : 'ЗАБЛОКИРОВАН'}</span></div>`;
+      }).join('');
+      return `${this.summary()}
+        <div class="game-block"><div class="game-block__head"><h3>Титулы</h3><span>${g.titles.length} из ${(A.state.game.titles || []).length} получено</span></div><div class="game-titles">${list || '<div class="game-empty">Титулов пока нет.</div>'}</div></div>
+        <div class="game-help"><b>Зачем титулы?</b><p>Они отмечают конкретные достижения: первый вход, прочитанную новость, вступление в клан или определённый уровень. Титулы видны в профиле и на карточке программиста.</p></div>`;
+    },
+
+    cards() {
+      const users = (A.state.users || []).filter(u => u.status === 'active');
+      const cards = users.map(u => {
+        const g = A.gameData(u), lvl = A.levelInfo(g.level), clan = (A.state.game.clans || []).find(c => c.id === g.clanId), p = A.profile(u);
+        return `<article class="player-card">
+          <div class="player-card__top"><span>CARD / ${esc(u.role === 'admin' ? 'ADMIN' : 'DEV')}</span><span>LVL ${String(g.level).padStart(2,'0')}</span></div>
+          <div class="player-card__person"><img src="${esc(p.avatar || A.logoUrl())}" alt=""><div><h3>${esc(u.name || u.email)}</h3><small>${esc(p.title || lvl.name)}</small></div></div>
+          <p>${esc(g.card.bio || p.bio || 'Участник команды NotesTeam.')}</p>
+          <div class="player-card__stats"><div><b>${g.xp}</b><span>XP</span></div><div><b>${g.completed.length}</b><span>заданий</span></div><div><b>${g.titles.length}</b><span>титулов</span></div></div>
+          <div class="player-card__tags">${(g.card.skills || []).slice(0, 5).map(s => '<span>' + esc(s) + '</span>').join('')}<span>${esc(clan ? clan.tag : '—')}</span></div>
+          <div class="player-card__foot"><span>${esc(lvl.name)}</span><span>${esc(g.card.specialty || 'Разработчик')}</span></div>
+        </article>`;
+      }).join('');
+      return `${this.summary()}
+        <div class="game-block"><div class="game-block__head"><h3>Карточки программистов</h3><span>${users.length} участников</span></div><div class="player-grid">${cards || '<div class="game-empty">Карточек пока нет.</div>'}</div></div>
+        <div class="game-help"><b>Что это?</b><p>Карточка программиста собирается автоматически из профиля, уровня, выполненных заданий, титулов и клана. Администратор может редактировать специальность, навыки и описание любой карточки.</p></div>`;
+    },
+
+    leaderboard() {
+      const users = (A.state.users || []).filter(u => u.status === 'active')
+        .map(u => ({ u, g:A.gameData(u) })).sort((a, b) => b.g.xp - a.g.xp || b.g.level - a.g.level);
+      const rows = users.map((item, i) => {
+        const lvl = A.levelInfo(item.g.level), clan = (A.state.game.clans || []).find(c => c.id === item.g.clanId);
+        const me = A.currentUser() && A.currentUser().id === item.u.id;
+        return `<div class="lb-row ${me ? 'is-me' : ''}"><span class="lb-row__place">${String(i + 1).padStart(2,'0')}</span>
+          <img src="${esc(A.profile(item.u).avatar || A.logoUrl())}" alt="">
+          <div><b>${esc(item.u.name || item.u.email)}</b><small>${esc(lvl.name)} · ${esc(clan ? clan.name : 'без клана')}</small></div>
+          <span class="lb-row__xp">${item.g.xp} XP</span></div>`;
+      }).join('');
+      return `${this.summary()}
+        <div class="game-block"><div class="game-block__head"><h3>Лидерборд</h3><span>По накопленному опыту</span></div><div class="game-rows">${rows || '<div class="game-empty">Участников пока нет.</div>'}</div></div>
+        <div class="game-help"><b>Зачем рейтинг?</b><p>Он делает вклад в команду заметным и помогает планировать задания: кто активнее — получает больше сложных задач и новых титулов. Места обновляются сразу после выполнения задания.</p></div>`;
+    },
+
+    clans() {
+      const user = A.currentUser(), g = user ? A.gameData(user) : null;
+      const list = (A.state.game.clans || []).map(c => {
+        const members = (c.members || []).length, joined = g && g.clanId === c.id;
+        return `<article class="clan-card ${joined ? 'is-joined' : ''}">
+          <div class="clan-card__emblem">${esc(c.emblem || c.tag || 'NT')}</div>
+          <div class="clan-card__body"><span>[${esc(c.tag || 'CLAN')}]</span><h3>${esc(c.name)}</h3><p>${esc(c.desc || '')}</p><small>${members} участников · создан ${esc(A.formatDate(c.createdAt))}</small></div>
+          ${user ? (joined ? '<button class="btn btn--ghost btn--sm" data-clan-leave>Покинуть</button>' : `<button class="btn btn--primary btn--sm" data-clan-join="${esc(c.id)}">Вступить →</button>`) : ''}
+        </article>`;
+      }).join('');
+      return `${this.summary()}
+        <div class="game-block"><div class="game-block__head"><h3>Кланы</h3><span>${(A.state.game.clans || []).length} кланов</span></div><div class="clan-grid">${list || '<div class="game-empty">Кланов пока нет. Их создаст администратор.</div>'}</div></div>
+        <div class="game-help"><b>Что такое клан?</b><p>Клан объединяет участников вокруг общего направления разработки. У клана есть название, тег, эмблема и список участников. Вступление открывает титул «Клановик». Создавать и редактировать кланы может администратор.</p></div>`;
+    }
+  };
+
+  window.Game = Game;
+})();
+
+
 /* === ui.js === */
 /* =========================================================
    ui.js — tabs, news, modals, toasts, effects, animations
@@ -2855,9 +3541,12 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       $('noticeClose').addEventListener('click', () => { $('noticeBar').hidden = true; });
       window.addEventListener('resize', () => { this.moveIndicator(); this.resizeCanvas(); });
       document.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight' && A.setting('mobile.swipe') && A.setting('mobile.force') === 'mobile') this.stepTab(1);
-        if (e.key === 'ArrowLeft' && A.setting('mobile.swipe') && A.setting('mobile.force') === 'mobile') this.stepTab(-1);
+        if (e.key === 'ArrowRight' && document.body.dataset.view === 'mobile' && !e.target.closest('input,textarea,select,.modal-box,.admin-panel')) this.stepTab(1, true);
+        if (e.key === 'ArrowLeft' && document.body.dataset.view === 'mobile' && !e.target.closest('input,textarea,select,.modal-box,.admin-panel')) this.stepTab(-1, true);
       });
+      this.initViewSwitch();
+      this.initSideNav();
+      this.initProfileMenu();
       this.initSwipe();
       this.initCursor();
       this.initTilt();
@@ -2874,7 +3563,67 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
 
     applyLogos() {
       const logo = A.logoUrl();
-      ['brandLogo','adminLogo','preloaderLogo'].forEach(id => { const el = $(id); if (el) el.src = logo; });
+      ['brandLogo','adminLogo','preloaderLogo','profileMenuAvatar'].forEach(id => { const el = $(id); if (el) el.src = logo; });
+      this.renderProfileIcon();
+    },
+
+    /* ---------- desktop side navigation / view toggle / profile menu ---------- */
+    initViewSwitch() {
+      const btn = $('viewSwitch');
+      if (!btn) return;
+      let saved = null;
+      try { saved = localStorage.getItem('notesteam.view.v1'); } catch (e) {}
+      if (['desktop','mobile'].includes(saved)) document.body.dataset.view = saved;
+      btn.addEventListener('click', () => {
+        const next = document.body.dataset.view === 'mobile' ? 'desktop' : 'mobile';
+        document.body.dataset.view = next;
+        try { localStorage.setItem('notesteam.view.v1', next); } catch (e) {}
+        setTimeout(() => this.moveIndicator(), 140);
+        this.toast(next === 'mobile' ? 'Мобильная версия' : 'ПК версия');
+      });
+    },
+    initSideNav() {
+      const side = $('sideNav');
+      if (!side) return;
+      const source = Array.from(document.querySelectorAll('#mainNav .nav-link'));
+      side.innerHTML = `<div class="side-nav__brand"><img src="data:image/jpeg;base64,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" alt=""><span>NOTESTEAM</span></div>` +
+        `<div class="side-nav__label">НАВИГАЦИЯ</div>` +
+        source.map(b => `<button class="side-link${b.classList.contains('active') ? ' is-active' : ''}" data-tab="${b.dataset.tab}"><span class="side-link__num">${b.querySelector('.nav-link__num')?.textContent || ''}</span><span>${b.querySelector('.nav-link__label')?.textContent || ''}</span></button>`).join('') +
+        `<div class="side-nav__foot">v1.2 / CONTROL</div>`;
+      side.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => this.switchTab(b.dataset.tab)));
+      const img = side.querySelector('img');
+      if (img) img.src = A.logoUrl();
+    },
+    initProfileMenu() {
+      const btn = $('profileMenuBtn'), menu = $('profileMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        menu.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', menu.classList.contains('is-open') ? 'true' : 'false');
+      });
+      document.addEventListener('click', e => {
+        if (!menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+          menu.classList.remove('is-open'); btn.setAttribute('aria-expanded','false');
+        }
+      });
+      menu.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => {
+        menu.classList.remove('is-open'); btn.setAttribute('aria-expanded','false');
+        if (window.Game) Game.open(b.dataset.game);
+      }));
+      this.renderProfileIcon();
+    },
+    renderProfileIcon() {
+      const user = A.currentUser();
+      const label = $('profileMenuName');
+      if (label) label.textContent = user ? (user.name || user.email.split('@')[0]) : 'Профиль';
+      const img = $('profileMenuAvatar');
+      if (img) {
+        const p = user ? A.profile(user) : {};
+        img.src = p.avatar || A.logoUrl();
+      }
+      const adminItem = document.querySelector('#profileMenu [data-game="admin"]');
+      if (adminItem) adminItem.hidden = !A.isAdmin();
     },
 
     /* ---------- tabs ---------- */
@@ -2884,6 +3633,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       this.tab = name;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('is-active', p.dataset.panel === name));
       document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.side-link').forEach(b => b.classList.toggle('is-active', b.dataset.tab === name));
       this.moveIndicator();
       if (name === 'auth' && Auth && !A.currentUser()) Auth.show('login');
       if (name === 'auth' && A.currentUser()) Auth.show('profile');
@@ -2894,11 +3644,15 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       setTimeout(() => this.observeReveals(panel), 30);
     },
 
+    /* Swiping only moves through content pages. `auth` and `settings` are
+       intentionally excluded — swiping into them used to open the profile
+       instead of the next page. */
     stepTab(dir) {
-      const tabs = ['home','news','projects','team','about','contacts','support','settings','auth']
+      const tabs = ['home','news','projects','team','about','contacts','support']
         .concat((A.state.site.customTabs || []).map(t => t.id));
-      const next = tabs[(tabs.indexOf(this.tab) + dir + tabs.length) % tabs.length];
-      this.switchTab(next);
+      let index = tabs.indexOf(this.tab);
+      if (index < 0) index = dir > 0 ? -1 : 0;
+      this.switchTab(tabs[(index + dir + tabs.length) % tabs.length]);
     },
 
     moveIndicator() {
@@ -2912,12 +3666,15 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     },
 
     initSwipe() {
-      let startX = 0, startY = 0;
-      document.getElementById('mainContent').addEventListener('touchstart', e => {
+      let startX = 0, startY = 0, allowed = true;
+      const root = $('mainContent');
+      const blocked = target => !!(target && target.closest('input,textarea,select,button,a,.modal-box,.admin-panel,.game-overlay,.profile-menu'));
+      root.addEventListener('touchstart', e => {
+        allowed = !blocked(e.target) && !$('adminOverlay').classList.contains('is-open') && !$('gameOverlay').classList.contains('is-open');
         startX = e.changedTouches[0].clientX; startY = e.changedTouches[0].clientY;
       }, { passive:true });
-      document.getElementById('mainContent').addEventListener('touchend', e => {
-        if (!A.setting('mobile.swipe')) return;
+      root.addEventListener('touchend', e => {
+        if (!allowed || document.body.dataset.view !== 'mobile') return;
         const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 1.5) this.stepTab(dx < 0 ? 1 : -1);
       }, { passive:true });
@@ -3099,8 +3856,15 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     prompt(title, fields, onSubmit) {
       const html = fields.map(f => {
         let input;
-        if (f.type === 'textarea') input = `<textarea name="${f.key}">${esc(f.value || '')}</textarea>`;
+        if (f.type === 'textarea') input = `<textarea name="${f.key}" rows="${f.rows || 5}">${esc(f.value || '')}</textarea>`;
         else if (f.type === 'select') input = `<select name="${f.key}">${(f.options || []).map(o => `<option value="${esc(o[0])}"${String(f.value) === String(o[0]) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+        else if (f.type === 'image') {
+          input = `<div class="image-field" data-image-field="${esc(f.key)}">
+            <div class="image-field__preview">${f.value ? `<img src="${esc(f.value)}" alt="">` : '<span>Нет изображения</span>'}</div>
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-file>
+            <input name="${esc(f.key)}" type="text" value="${esc(f.value || '')}" placeholder="Ссылка или загрузите файл">
+          </div>`;
+        }
         else input = `<input name="${f.key}" type="${f.type || 'text'}" value="${esc(f.value == null ? '' : f.value)}">`;
         return `<label>${esc(f.label)}${input}</label>`;
       }).join('');
@@ -3109,10 +3873,32 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
         <form id="uiPromptForm"><div class="modal-fields">${html}</div>
         <div class="modal-actions"><button type="button" class="btn btn--ghost" data-cancel>Отмена</button><button type="submit" class="btn btn--primary">Применить →</button></div></form>`);
       box.querySelector('[data-cancel]').addEventListener('click', () => this.closeModal());
+      box.querySelectorAll('[data-image-file]').forEach(fileInput => {
+        fileInput.addEventListener('change', async () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          const field = fileInput.closest('.image-field');
+          const text = field.querySelector('input[type="text"]');
+          const preview = field.querySelector('.image-field__preview');
+          fileInput.value = '';
+          try {
+            this.toast('Обрабатываем изображение…');
+            let url = await Auth.resizeImage(file, 1400, 900);
+            if (window.API && API.enabled) {
+              try { const uploaded = await API.upload(url); url = uploaded.url || url; } catch (e) {}
+            }
+            text.value = url;
+            preview.innerHTML = '<img src="' + esc(url) + '" alt="">';
+          } catch (e) { this.toast('Не удалось загрузить: ' + e.message, 'error'); }
+        });
+      });
       box.querySelector('form').addEventListener('submit', e => {
         e.preventDefault();
         const values = {};
-        fields.forEach(f => { values[f.key] = box.querySelector('[name="' + f.key + '"]').value; });
+        fields.forEach(f => {
+          const el = box.querySelector('[name="' + f.key + '"]');
+          values[f.key] = el ? el.value : '';
+        });
         const r = onSubmit && onSubmit(values);
         if (r !== false) this.closeModal();
       });
@@ -3140,11 +3926,16 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
             ${s.showDates ? `<span>${esc(A.formatDate(n.createdAt))}</span>` : ''}
             ${!n.published ? '<span>ЧЕРНОВИК</span>' : ''}
           </div>
-          <h3>${esc(n.title)}</h3><p>${esc(n.text.slice(0, 180))}${n.text.length > 180 ? '…' : ''}</p>
+          ${n.image ? `<div class="news-card__image"><img src="${esc(n.image)}" alt=""></div>` : ''}
+          <h3>${esc(n.title)}</h3><p>${esc(String(n.text || '').slice(0, 180))}${String(n.text || '').length > 180 ? '…' : ''}</p>
         </article>`).join('');
       list.querySelectorAll('[data-news]').forEach(card => card.addEventListener('click', () => {
         const n = A.state.news.find(x => x.id === card.dataset.news);
-        if (n) this.alert(n.title, '<p style="white-space:pre-wrap">' + esc(n.text) + '</p><small>' + esc(A.formatDate(n.createdAt)) + '</small>');
+        if (!n) return;
+        const viewer = A.currentUser();
+        if (viewer) A.completeTask(viewer.id, 'task_news');
+        this.alert(n.title, (n.image ? '<img class="news-detail__img" src="' + esc(n.image) + '" alt="">' : '') +
+          '<p style="white-space:pre-wrap">' + esc(n.text) + '</p><small>' + esc(A.formatDate(n.createdAt)) + '</small>');
       }));
     },
 
@@ -3152,6 +3943,8 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     renderCustomTabs() {
       const nav = $('mainNav');
       nav.querySelectorAll('[data-custom-tab]').forEach(el => el.remove());
+      const side = $('sideNav');
+      if (side) side.querySelectorAll('[data-custom-tab]').forEach(el => el.remove());
       document.querySelectorAll('[data-custom-panel]').forEach(el => el.remove());
       (A.state.site.customTabs || []).forEach((tab, i) => {
         const btn = document.createElement('button');
@@ -3162,6 +3955,15 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
         btn.innerHTML = '<span class="nav-link__num">' + String(10 + i).padStart(2,'0') + '</span><span class="nav-link__label">' + esc(tab.label) + '</span>';
         btn.addEventListener('click', () => this.switchTab(tab.id));
         nav.appendChild(btn);
+        if (side) {
+          const sideBtn = document.createElement('button');
+          sideBtn.className = 'side-link';
+          sideBtn.dataset.tab = tab.id;
+          sideBtn.dataset.customTab = tab.id;
+          sideBtn.innerHTML = `<span class="side-link__num">${String(10 + i).padStart(2,'0')}</span><span>${esc(tab.label)}</span>`;
+          sideBtn.addEventListener('click', () => this.switchTab(tab.id));
+          side.appendChild(sideBtn);
+        }
 
         const panel = document.createElement('section');
         panel.className = 'tab-panel';
@@ -3186,6 +3988,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       $('projectsList').innerHTML = (p.items || []).map((item, i) => `
         <article class="project-card reveal">
           <div class="project-card__top"><span>${String(i + 1).padStart(2,'0')} / ${esc(item.kind || 'PROJECT')}</span><span>${esc(item.status || '')}</span></div>
+          ${item.image ? `<div class="project-card__image"><img src="${esc(item.image)}" alt=""></div>` : ''}
           <h3>${esc(item.name || 'Без названия')}</h3>
           <p>${esc(item.text || '')}</p>
           ${item.link ? '<a href="' + esc(item.link) + '" target="_blank" rel="noopener">Открыть ↗</a>' : '<span class="project-card__link">DETAILS / SOON</span>'}
@@ -3266,7 +4069,9 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
       this.renderTeam();
       this.renderCustomTabs();
       this.applyLogos();
+      this.renderProfileIcon();
       this.applyLanguage();
+      if (window.Game) Game.render();
       this.moveIndicator();
     }
   };
@@ -3292,6 +4097,7 @@ body[data-anim="slow"] *{animation-duration:calc(2s * var(--anim-speed)) !import
     Auth.init();
     Settings.init();
     Admin.init();
+    if (window.Game) Game.init();
     Settings.apply();
     Auth.render();
 

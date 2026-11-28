@@ -1,0 +1,8 @@
+node_modules/
+uploads/*
+!uploads/.gitkeep
+data/db.json
+!data/.gitkeep
+*.log
+.DS_Store
+logo-check.html

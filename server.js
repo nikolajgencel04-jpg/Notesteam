@@ -52,7 +52,8 @@ function seed() {
       }
     }),
     settings: Object.assign({}, DEFAULTS.settings),
-    news: [],
+    game: DEFAULTS.game ? JSON.parse(JSON.stringify(DEFAULTS.game)) : {},
+    news: DEFAULTS.news ? JSON.parse(JSON.stringify(DEFAULTS.news)) : [],
     categories: DEFAULTS.categories ? DEFAULTS.categories.slice() : ['Обновления','Релизы','Заметки'],
     team: [{
       id:'team_founder', name:'NotesTeam', role:'Команда разработчиков', title:'Основатель',
@@ -66,7 +67,10 @@ function seed() {
       profile:{
         avatar:'assets/img/logo.jpg', banner:'', title:'ROOT / Администратор', bio:'Полный доступ к сайту NotesTeam.',
         statusText:'на связи', location:'', website:'', telegram:'', github:'', badges:['ADMIN','FOUNDER']
-      }
+      },
+      settings:{},
+      game:{ xp:0, level:1, completed:[], daily:{ date:'', ids:[] }, titles:[], clanId:'clan_notesteam',
+        card:{ specialty:'Основатель / администратор', skills:['Node.js','JavaScript','UI'], bio:'Создаёт NotesTeam.', github:'yodtumorre' } }
     }],
     logs:[{ id:uid('log'), ts:now, action:'INIT', detail:'Database created' }],
     stats: Object.assign({}, DEFAULTS.stats || {}),
@@ -83,8 +87,10 @@ function loadDB() {
     const fresh = seed();
     db.site = Object.assign({}, fresh.site, db.site || {});
     db.settings = Object.assign({}, fresh.settings, db.settings || {});
+    db.game = Object.assign({}, fresh.game, db.game || {});
     db.team = db.team || fresh.team;
     db.users = db.users && db.users.length ? db.users : fresh.users;
+    db.users.forEach(u => { u.settings = u.settings || {}; u.game = Object.assign({}, (fresh.users[0].game || {}), u.game || {}); });
     db.sessions = db.sessions || {};
     db.stats = Object.assign({}, fresh.stats, db.stats || {});
     if (!db.users.some(u => u.email === ADMIN_EMAIL)) db.users.unshift(fresh.users[0]);
@@ -113,14 +119,16 @@ function authUser(req) {
   const token = tokenFrom(req);
   const session = db.sessions[token];
   if (!session || session.expiresAt < Date.now()) return null;
+  session.lastSeen = Date.now();
   const user = db.users.find(u => u.id === session.userId && u.status === 'active');
+  if (user) user.lastSeen = session.lastSeen;
   return user || null;
 }
 function isAdmin(user) { return !!user && (user.role === 'admin' || user.email === ADMIN_EMAIL); }
 
 function stateFor(user) {
   const state = {
-    version:db.version, site:db.site, settings:db.settings, news:db.news,
+    version:db.version, site:db.site, settings:db.settings, game:db.game, news:db.news,
     team:(db.team || []).filter(m => isAdmin(user) || m.visible !== false),
     categories:db.categories, logs:isAdmin(user) ? db.logs.slice(0,100) : [], stats:db.stats,
     users:isAdmin(user) ? db.users.map(publicUser) : (user ? [publicUser(user)] : []),
@@ -203,7 +211,10 @@ async function api(req, res, pathname) {
       id:uid('user'), email, name:String(body.name || email.split('@')[0]).slice(0,32), role:'user', status:'active',
       salt, hash:hashPassword(password, salt), createdAt:new Date().toISOString(), lastLogin:null,
       loginAttempts:0, lockedUntil:0,
-      profile:{ avatar:'', banner:'', title:'Участник', bio:'', statusText:'на связи', location:'', website:'', telegram:'', github:'', badges:[] }
+      profile:{ avatar:'', banner:'', title:'Участник', bio:'', statusText:'на связи', location:'', website:'', telegram:'', github:'', badges:[] },
+      settings:{},
+      game:{ xp:0, level:1, completed:[], daily:{ date:'', ids:[] }, titles:[], clanId:'',
+        card:{ specialty:'Разработчик', skills:[], bio:'', github:'' } }
     };
     db.users.push(user);
     db.stats.registrations = (db.stats.registrations || 0) + 1;
@@ -254,6 +265,30 @@ async function api(req, res, pathname) {
     return json(res, 200, { ok:true });
   }
 
+  if (pathname === '/api/preferences' && method === 'PUT') {
+    const user = requireAuth(req, res);
+    if (!user) return;
+    const body = await readBody(req);
+    if (!body.settings || typeof body.settings !== 'object' || Array.isArray(body.settings)) return json(res, 400, { ok:false, error:'Некорректные настройки.' });
+    user.settings = body.settings;
+    log('PREFERENCES_SAVE', user.email); saveDB();
+    return json(res, 200, { ok:true, settings:user.settings });
+  }
+
+  if (pathname === '/api/online' && method === 'GET') {
+    const user = requireAuth(req, res, true);
+    if (!user) return;
+    const now = Date.now();
+    const users = db.users.filter(u => u.status === 'active' && Object.values(db.sessions).some(s =>
+      s.userId === u.id && s.expiresAt > now && (s.lastSeen || s.createdAt) > now - 10 * 60000
+    )).map(u => {
+      const sessions = Object.values(db.sessions).filter(s => s.userId === u.id);
+      const lastSeen = Math.max(u.lastSeen || 0, ...sessions.map(s => s.lastSeen || s.createdAt || 0));
+      return { id:u.id, email:u.email, name:u.name, role:u.role, lastSeen };
+    }).sort((a,b) => b.lastSeen - a.lastSeen);
+    return json(res, 200, { ok:true, users, count:users.length });
+  }
+
   if (pathname === '/api/upload' && method === 'POST') {
     const user = requireAuth(req, res);
     if (!user) return;
@@ -274,17 +309,19 @@ async function api(req, res, pathname) {
     if (!user) return;
     const body = await readBody(req);
     const next = body.state || body;
-    ['site','settings','news','team','categories','logs','stats'].forEach(key => {
+    ['site','settings','game','news','team','categories','logs','stats'].forEach(key => {
       if (next[key] !== undefined) db[key] = next[key];
     });
     if (Array.isArray(next.users)) {
       next.users.forEach(u => {
         const current = db.users.find(x => x.id === u.id);
         if (!current) return;
-        ['name','email','role','status','loginAttempts','lockedUntil','lastLogin'].forEach(k => {
+        ['name','email','role','status','loginAttempts','lockedUntil','lastLogin','lastSeen'].forEach(k => {
           if (u[k] !== undefined) current[k] = u[k];
         });
         if (u.profile && typeof u.profile === 'object') current.profile = Object.assign({}, current.profile || {}, u.profile);
+        if (u.settings && typeof u.settings === 'object') current.settings = u.settings;
+        if (u.game && typeof u.game === 'object') current.game = Object.assign({}, current.game || {}, u.game);
       });
     }
     db.team = db.team || [];
